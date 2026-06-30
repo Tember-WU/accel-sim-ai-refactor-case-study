@@ -1,0 +1,26 @@
+--------------------------------------------------------------------------------
+Profile data file '/accel-sim/accel-sim-framework/profiling_results/nn_callgrind.out' (creator: callgrind-3.22.0)
+--------------------------------------------------------------------------------
+I1 cache: 
+D1 cache: 
+LL cache: 
+Timerange: Basic block 0 - 25396942716
+Trigger: Program termination
+Profiled target:  /accel-sim/accel-sim-framework/sim_run_12.8/gpgpu-sim-builds/accelsim-commit-3016c65_modified_105.0_26-05-16-02-41-49gpgpu-sim_git-commit-6c3cf4f_modified_561.0/accel-sim.out -config ./gpgpusim.config -trace ./traces/kernelslist.g (PID 18677, part 1)
+Events recorded:  Ir
+Events shown:     Ir
+Event sort order: Ir
+Thresholds:       0
+Include dirs:     
+User annotated:   
+Auto-annotation:  on
+
+--------------------------------------------------------------------------------
+Ir                       
+--------------------------------------------------------------------------------
+107,753,790,883 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+Ir                      file:function
+--------------------------------------------------------------------------------
+

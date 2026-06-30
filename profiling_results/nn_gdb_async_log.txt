@@ -1,0 +1,133 @@
+Reading symbols from /accel-sim/accel-sim-framework/sim_run_12.8/gpgpu-sim-builds/accelsim-commit-3016c65_modified_105.0_26-05-16-02-41-49gpgpu-sim_git-commit-6c3cf4f_modified_561.0/accel-sim.out...
+(gdb) (gdb) (gdb) Warning: 'set target-async', an alias for the command 'set mi-async', is deprecated.
+Use 'set mi-async'.
+
+(gdb) (gdb) Starting program: /accel-sim/accel-sim-framework/sim_run_12.8/gpgpu-sim-builds/accelsim-commit-3016c65_modified_105.0_26-05-16-02-41-49gpgpu-sim_git-commit-6c3cf4f_modified_561.0/accel-sim.out > /accel-sim/accel-sim-framework/profiling_results/nn_profile_stdout.txt 2> /accel-sim/accel-sim-framework/profiling_results/nn_profile_stderr.txt
+warning: Error disabling address space randomization: Operation not permitted
+(gdb) 
+Program received signal SIGINT, Interrupt.
+dl_main (phdr=<optimized out>, phnum=<optimized out>, 
+    user_entry=<optimized out>, auxv=<optimized out>) at ./elf/rtld.c:2401
+warning: 2401	./elf/rtld.c: No such file or directory
+Continuing.
+(gdb) Continuing.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) The program is not being run.
+(gdb) (gdb) The program is not being run.
+(gdb) 

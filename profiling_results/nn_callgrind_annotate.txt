@@ -1,0 +1,1670 @@
+--------------------------------------------------------------------------------
+Profile data file '/accel-sim/accel-sim-framework/profiling_results/nn_callgrind.out' (creator: callgrind-3.22.0)
+--------------------------------------------------------------------------------
+I1 cache: 
+D1 cache: 
+LL cache: 
+Timerange: Basic block 0 - 25396942716
+Trigger: Program termination
+Profiled target:  /accel-sim/accel-sim-framework/sim_run_12.8/gpgpu-sim-builds/accelsim-commit-3016c65_modified_105.0_26-05-16-02-41-49gpgpu-sim_git-commit-6c3cf4f_modified_561.0/accel-sim.out -config ./gpgpusim.config -trace ./traces/kernelslist.g (PID 18677, part 1)
+Events recorded:  Ir
+Events shown:     Ir
+Event sort order: Ir
+Thresholds:       0.2
+Include dirs:     
+User annotated:   
+Auto-annotation:  on
+
+--------------------------------------------------------------------------------
+Ir                       
+--------------------------------------------------------------------------------
+107,753,790,883 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+Ir                      file:function
+--------------------------------------------------------------------------------
+9,461,417,229 ( 8.78%)  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc:tag_array::probe(unsigned long long, unsigned int&, std::bitset<4ul>, bool, bool, mem_fetch*) const [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/lib/gcc-13.3.0/cuda-12080/release/libcudart.so]
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc
+--------------------------------------------------------------------------------
+Ir                     
+
+-- line 34 ----------------------------------------
+            .           #include <assert.h>
+            .           #include "gpu-sim.h"
+            .           #include "hashing.h"
+            .           #include "stat-tool.h"
+            .           
+            .           // used to allocate memory that is large enough to adapt the changes in cache
+            .           // size across kernels
+            .           
+          528 ( 0.00%)  const char *cache_request_status_str(enum cache_request_status status) {
+            .             static const char *static_cache_request_status_str[] = {
+            .                 "HIT",         "HIT_RESERVED", "MISS", "RESERVATION_FAIL",
+            .                 "SECTOR_MISS", "MSHR_HIT"};
+            .           
+            .             assert(sizeof(static_cache_request_status_str) / sizeof(const char *) ==
+            .                    NUM_CACHE_REQUEST_STATUS);
+        1,056 ( 0.00%)    assert(status < NUM_CACHE_REQUEST_STATUS);
+            .           
+        1,584 ( 0.00%)    return static_cache_request_status_str[status];
+          528 ( 0.00%)  }
+            .           
+            4 ( 0.00%)  const char *cache_fail_status_str(enum cache_reservation_fail_reason status) {
+            .             static const char *static_cache_reservation_fail_reason_str[] = {
+            .                 "LINE_ALLOC_FAIL", "MISS_QUEUE_FULL", "MSHR_ENRTY_FAIL",
+            .                 "MSHR_MERGE_ENRTY_FAIL", "MSHR_RW_PENDING"};
+            .           
+            .             assert(sizeof(static_cache_reservation_fail_reason_str) /
+            .                        sizeof(const char *) ==
+            .                    NUM_CACHE_RESERVATION_FAIL_STATUS);
+            8 ( 0.00%)    assert(status < NUM_CACHE_RESERVATION_FAIL_STATUS);
+            .           
+           12 ( 0.00%)    return static_cache_reservation_fail_reason_str[status];
+            4 ( 0.00%)  }
+            .           
+      551,226 ( 0.00%)  unsigned l1d_cache_config::set_bank(new_addr_type addr) const {
+            .             // For sector cache, we select one sector per bank (sector interleaving)
+            .             // This is what was found in Volta (one sector per bank, sector interleaving)
+            .             // otherwise, line interleaving
+    2,756,130 ( 0.00%)    return cache_config::hash_function(addr, l1_banks,
+   11,575,746 ( 0.01%)  => ???:0x00000000048ca070 (551,226x)
+            .                                                l1_banks_byte_interleaving_log2,
+            .                                                l1_banks_log2, l1_banks_hashing_function);
+            .           }
+            .           
+    1,285,364 ( 0.00%)  unsigned cache_config::set_index(new_addr_type addr) const {
+    6,426,820 ( 0.01%)    return cache_config::hash_function(addr, m_nset, m_line_sz_log2, m_nset_log2,
+   68,501,084 ( 0.06%)  => ???:0x00000000048ca070 (1,285,364x)
+            .                                                m_set_index_function);
+            .           }
+            .           
+            .           unsigned cache_config::hash_function(new_addr_type addr, unsigned m_nset,
+            .                                                unsigned m_line_sz_log2,
+            .                                                unsigned m_nset_log2,
+    3,673,180 ( 0.00%)                                       unsigned m_index_function) const {
+            .             unsigned set_index = 0;
+            .           
+   16,529,310 ( 0.02%)    switch (m_index_function) {
+            .               case FERMI_HASH_SET_FUNCTION: {
+            .                 /*
+            .                  * Set Indexing function from "A Detailed GPU Cache Model Based on Reuse
+            .                  * Distance Theory" Cedric Nugteren et al. HPCA 2014
+            .                  */
+            .                 unsigned lower_xor = 0;
+            .                 unsigned upper_xor = 0;
+            .           
+-- line 95 ----------------------------------------
+-- line 119 ----------------------------------------
+            .           
+            .               case BITWISE_XORING_FUNCTION: {
+            .                 new_addr_type higher_bits = addr >> (m_line_sz_log2 + m_nset_log2);
+            .                 unsigned index = (addr >> m_line_sz_log2) & (m_nset - 1);
+            .                 set_index = bitwise_hash_function(higher_bits, index, m_nset);
+            .                 break;
+            .               }
+            .               case HASH_IPOLY_FUNCTION: {
+      528,760 ( 0.00%)        new_addr_type higher_bits = addr >> (m_line_sz_log2 + m_nset_log2);
+    1,057,520 ( 0.00%)        unsigned index = (addr >> m_line_sz_log2) & (m_nset - 1);
+      528,760 ( 0.00%)        set_index = ipoly_hash_function(higher_bits, index, m_nset);
+   40,185,760 ( 0.04%)  => ???:0x00000000048ca1b0 (264,380x)
+      264,380 ( 0.00%)        break;
+            .               }
+            .               case CUSTOM_SET_FUNCTION: {
+            .                 /* No custom set function implemented */
+            .                 break;
+            .               }
+            .           
+            .               case LINEAR_SET_FUNCTION: {
+    4,716,630 ( 0.00%)        set_index = (addr >> m_line_sz_log2) & (m_nset - 1);
+    1,572,210 ( 0.00%)        break;
+            .               }
+            .           
+            .               default: {
+            .                 assert("\nUndefined set index function.\n" && 0);
+            .                 break;
+            .               }
+            .             }
+            .           
+            .             // Linear function selected or custom set index function not implemented
+    3,673,180 ( 0.00%)    assert((set_index < m_nset) &&
+            .                    "\nError: Set index out of bounds. This is caused by "
+            .                    "an incorrect or unimplemented custom set index function.\n");
+            .           
+            .             return set_index;
+    3,673,180 ( 0.00%)  }
+            .           
+            8 ( 0.00%)  void l2_cache_config::init(linear_to_raw_address_translation *address_mapping) {
+            1 ( 0.00%)    cache_config::init(m_config_string, FuncCachePreferNone);
+            1 ( 0.00%)    m_address_mapping = address_mapping;
+            8 ( 0.00%)  }
+            .           
+      793,140 ( 0.00%)  unsigned l2_cache_config::set_index(new_addr_type addr) const {
+            .             new_addr_type part_addr = addr;
+            .           
+      793,140 ( 0.00%)    if (m_address_mapping) {
+            .               // Calculate set index without memory partition bits to reduce set camping
+      528,760 ( 0.00%)      part_addr = m_address_mapping->partition_address(addr);
+  226,838,944 ( 0.21%)  => ???:0x00000000048c88f0 (264,380x)
+            .             }
+            .           
+      528,760 ( 0.00%)    return cache_config::set_index(part_addr);
+   49,176,184 ( 0.05%)  => ???:0x00000000048c9d50 (264,380x)
+      264,380 ( 0.00%)  }
+            .           
+            .           tag_array::~tag_array() {
+            .             unsigned cache_lines_num = m_config.get_max_num_lines();
+            .             for (unsigned i = 0; i < cache_lines_num; ++i) delete m_lines[i];
+            .             delete[] m_lines;
+            .           }
+            .           
+            .           tag_array::tag_array(cache_config &config, int core_id, int type_id,
+-- line 178 ----------------------------------------
+-- line 180 ----------------------------------------
+            .               : m_config(config), m_lines(new_lines) {
+            .             init(core_id, type_id);
+            .           }
+            .           
+            .           void tag_array::update_cache_parameters(cache_config &config) {
+            .             m_config = config;
+            .           }
+            .           
+        3,456 ( 0.00%)  tag_array::tag_array(cache_config &config, int core_id, int type_id)
+          384 ( 0.00%)      : m_config(config) {
+            .             // assert( m_config.m_write_policy == READ_ONLY ); Old assert
+            .             unsigned cache_lines_num = config.get_max_num_lines();
+        1,920 ( 0.00%)    m_lines = new cache_block_t *[cache_lines_num];
+       82,305 ( 0.00%)  => ???:0x00000000048c7e90 (384x)
+        1,152 ( 0.00%)    if (config.m_cache_type == NORMAL) {
+    2,950,320 ( 0.00%)      for (unsigned i = 0; i < cache_lines_num; ++i)
+    3,932,160 ( 0.00%)        m_lines[i] = new line_cache_block();
+  206,453,312 ( 0.19%)  => ???:0x00000000048cc9a0 (983,040x)
+          288 ( 0.00%)    } else if (config.m_cache_type == SECTOR) {
+      836,160 ( 0.00%)      for (unsigned i = 0; i < cache_lines_num; ++i)
+    1,114,112 ( 0.00%)        m_lines[i] = new sector_cache_block();
+   57,672,007 ( 0.05%)  => ???:0x00000000048cc9a0 (278,528x)
+            .             } else
+            .               assert(0);
+            .           
+        1,536 ( 0.00%)    init(core_id, type_id);
+        4,896 ( 0.00%)  => ???:0x00000000048c90a0 (384x)
+        3,072 ( 0.00%)  }
+            .           
+          384 ( 0.00%)  void tag_array::init(int core_id, int type_id) {
+        1,152 ( 0.00%)    m_access = 0;
+            .             m_miss = 0;
+            .             m_pending_hit = 0;
+            .             m_res_fail = 0;
+            .             m_sector_miss = 0;
+            .             // initialize snapshot counters for visualizer
+            .             m_prev_snapshot_access = 0;
+            .             m_prev_snapshot_miss = 0;
+          384 ( 0.00%)    m_prev_snapshot_pending_hit = 0;
+          384 ( 0.00%)    m_core_id = core_id;
+          384 ( 0.00%)    m_type_id = type_id;
+          384 ( 0.00%)    is_used = false;
+            .             m_dirty = 0;
+          384 ( 0.00%)  }
+            .           
+            .           void tag_array::add_pending_line(mem_fetch *mf) {
+            .             assert(mf);
+            .             new_addr_type addr = m_config.block_addr(mf->get_addr());
+            .             line_table::const_iterator i = pending_lines.find(addr);
+            .             if (i == pending_lines.end()) {
+            .               pending_lines[addr] = mf->get_inst().get_uid();
+            .             }
+-- line 227 ----------------------------------------
+-- line 233 ----------------------------------------
+            .             line_table::const_iterator i = pending_lines.find(addr);
+            .             if (i != pending_lines.end()) {
+            .               pending_lines.erase(addr);
+            .             }
+            .           }
+            .           
+            .           enum cache_request_status tag_array::probe(new_addr_type addr, unsigned &idx,
+            .                                                      mem_fetch *mf, bool is_write,
+    3,580,464 ( 0.00%)                                             bool probe_mode) const {
+            .             mem_access_sector_mask_t mask = mf->get_access_sector_mask();
+    5,967,440 ( 0.01%)    return probe(addr, idx, mask, is_write, probe_mode, mf);
+18,155,070,826 (16.85%)  => ???:0x00000000048cc040 (1,193,488x)
+    2,386,976 ( 0.00%)  }
+            .           
+            .           enum cache_request_status tag_array::probe(new_addr_type addr, unsigned &idx,
+            .                                                      mem_access_sector_mask_t mask,
+            .                                                      bool is_write, bool probe_mode,
+   16,709,732 ( 0.02%)                                             mem_fetch *mf) const {
+            .             // assert( m_config.m_write_policy == READ_ONLY );
+    5,141,456 ( 0.00%)    unsigned set_index = m_config.set_index(addr);
+  278,923,308 ( 0.26%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc:l2_cache_config::set_index(unsigned long long) const (264,380x)
+   27,566,568 ( 0.03%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc:cache_config::set_index(unsigned long long) const (1,020,984x)
+    1,285,364 ( 0.00%)    new_addr_type tag = m_config.tag(addr);
+            .           
+    1,285,364 ( 0.00%)    unsigned invalid_line = (unsigned)-1;
+    1,285,364 ( 0.00%)    unsigned valid_line = (unsigned)-1;
+    2,570,728 ( 0.00%)    unsigned long long valid_timestamp = (unsigned)-1;
+            .           
+    1,285,364 ( 0.00%)    bool all_reserved = true;
+            .             // check for hit or pending hit
+1,040,400,074 ( 0.97%)    for (unsigned way = 0; way < m_config.m_assoc; way++) {
+  773,840,706 ( 0.72%)      unsigned index = set_index * m_config.m_assoc + way;
+  515,893,804 ( 0.48%)      cache_block_t *line = m_lines[index];
+  773,840,706 ( 0.72%)      if (line->m_tag == tag) {
+  263,957,532 ( 0.24%)        if (line->get_status(mask) == RESERVED) {
+   54,287,776 ( 0.05%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::get_status(std::bitset<4ul>) (1,202,126x)
+    1,334,790 ( 0.00%)          idx = index;
+            .                   return HIT_RESERVED;
+    3,743,117 ( 0.00%)        } else if (line->get_status(mask) == VALID) {
+   24,212,992 ( 0.02%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::get_status(std::bitset<4ul>) (534,731x)
+            .                   idx = index;
+      340,531 ( 0.00%)          return HIT;
+    1,232,700 ( 0.00%)        } else if (line->get_status(mask) == MODIFIED) {
+    9,425,162 ( 0.01%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::get_status(std::bitset<4ul>) (205,450x)
+       33,750 ( 0.00%)          if ((!is_write && line->is_readable(mask)) || is_write) {
+      681,062 ( 0.00%)            idx = index;
+            .                     return HIT;
+            .                   } else {
+            .                     idx = index;
+      388,400 ( 0.00%)            return SECTOR_MISS;
+            .                   }
+            .           
+    2,136,200 ( 0.00%)        } else if (line->is_valid_line() && line->get_status(mask) == INVALID) {
+    8,918,930 ( 0.01%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::get_status(std::bitset<4ul>) (194,200x)
+    2,185,332 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_valid_line() (194,200x)
+      388,400 ( 0.00%)          idx = index;
+            .                   return SECTOR_MISS;
+            .                 } else {
+            .                   assert(line->get_status(mask) == INVALID);
+            .                 }
+            .               }
+1,026,979,104 ( 0.95%)      if (!line->is_reserved_line()) {
+2,541,287,614 ( 2.36%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_reserved_line() (256,744,776x)
+            .                 // percentage of dirty lines in the cache
+            .                 // number of dirty lines / total lines in the cache
+    3,930,521 ( 0.00%)        float dirty_line_percentage =
+1,500,953,260 ( 1.39%)            ((float)m_dirty / (m_config.m_nset * m_config.m_assoc)) * 100;
+            .                 // If the cacheline is from a load op (not modified),
+            .                 // or the total dirty cacheline is above a specific value,
+            .                 // Then this cacheline is eligible to be considered for replacement
+            .                 // candidate i.e. Only evict clean cachelines until total dirty cachelines
+            .                 // reach the limit.
+1,250,447,048 ( 1.16%)        if (!line->is_modified_line() ||
+2,500,304,843 ( 2.32%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (250,059,638x)
+      297,716 ( 0.00%)            dirty_line_percentage >= m_config.m_wr_percent) {
+  249,091,086 ( 0.23%)          all_reserved = false;
+1,500,116,004 ( 1.39%)          if (line->is_invalid_line()) {
+3,493,680,171 ( 3.24%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_invalid_line() (250,019,334x)
+  249,091,086 ( 0.23%)            invalid_line = index;
+            .                   } else {
+            .                     // valid line : keep track of most appropriate replacement candidate
+  252,804,078 ( 0.23%)            if (m_config.m_replacement_policy == LRU) {
+    5,569,488 ( 0.01%)              if (line->get_last_access_time() < valid_timestamp) {
+    2,784,744 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::get_last_access_time() (928,248x)
+    2,664,512 ( 0.00%)                valid_timestamp = line->get_last_access_time();
+    1,998,384 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::get_last_access_time() (666,128x)
+      666,128 ( 0.00%)                valid_line = index;
+            .                       }
+            .                     } else if (m_config.m_replacement_policy == FIFO) {
+            .                       if (line->get_alloc_time() < valid_timestamp) {
+            .                         valid_timestamp = line->get_alloc_time();
+            .                         valid_line = index;
+            .                       }
+            .                     }
+            .                   }
+            .                 }
+            .               }
+            .             }
+      249,714 ( 0.00%)    if (all_reserved) {
+            .               assert(m_config.m_alloc_policy == ON_MISS);
+            .               return RESERVATION_FAIL;  // miss and not enough space in cache to allocate
+            .                                         // on miss
+            .             }
+            .           
+      166,476 ( 0.00%)    if (invalid_line != (unsigned)-1) {
+      249,714 ( 0.00%)      idx = invalid_line;
+            .             } else if (valid_line != (unsigned)-1) {
+            .               idx = valid_line;
+            .             } else
+            .               abort();  // if an unreserved block exists, it is either invalid or
+            .                         // replaceable
+            .           
+       83,238 ( 0.00%)    return MISS;
+   10,282,912 ( 0.01%)  }
+            .           
+            .           enum cache_request_status tag_array::access(new_addr_type addr, unsigned time,
+      679,060 ( 0.00%)                                              unsigned &idx, mem_fetch *mf) {
+      135,812 ( 0.00%)    bool wb = false;
+            .             evicted_block_info evicted;
+      543,248 ( 0.00%)    enum cache_request_status result = access(addr, time, idx, wb, evicted, mf);
+1,417,389,133 ( 1.32%)  => ???:0x00000000048ceb60 (135,812x)
+      543,248 ( 0.00%)    assert(!wb);
+            .             return result;
+      679,060 ( 0.00%)  }
+            .           
+            .           enum cache_request_status tag_array::access(new_addr_type addr, unsigned time,
+            .                                                       unsigned &idx, bool &wb,
+            .                                                       evicted_block_info &evicted,
+    8,032,528 ( 0.01%)                                              mem_fetch *mf) {
+      573,752 ( 0.00%)    m_access++;
+      573,752 ( 0.00%)    is_used = true;
+    2,295,008 ( 0.00%)    shader_cache_access_log(m_core_id, m_type_id, 0);  // log accesses to cache
+    4,016,264 ( 0.00%)  => ???:0x00000000048d1040 (573,752x)
+    5,163,768 ( 0.00%)    enum cache_request_status status = probe(addr, idx, mf, mf->is_write());
+8,676,991,019 ( 8.05%)  => ???:0x00000000048cb400 (573,752x)
+    4,016,264 ( 0.00%)    switch (status) {
+            .               case HIT_RESERVED:
+      330,125 ( 0.00%)        m_pending_hit++;
+            .               case HIT:
+    3,727,496 ( 0.00%)        m_lines[idx]->set_last_access_time(time, mf->get_access_sector_mask());
+   21,898,952 ( 0.02%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_last_access_time(unsigned long long, std::bitset<4ul>) (465,937x)
+            .                 break;
+            .               case MISS:
+       35,748 ( 0.00%)        m_miss++;
+      142,992 ( 0.00%)        shader_cache_access_log(m_core_id, m_type_id, 1);  // log cache misses
+      250,236 ( 0.00%)  => ???:0x00000000048d1040 (35,748x)
+      142,992 ( 0.00%)        if (m_config.m_alloc_policy == ON_MISS) {
+      250,236 ( 0.00%)          if (m_lines[idx]->is_modified_line()) {
+      357,480 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (35,748x)
+            .                     wb = true;
+            .                     // m_lines[idx]->set_byte_mask(mf);
+            .                     evicted.set_info(m_lines[idx]->m_block_addr,
+            .                                      m_lines[idx]->get_modified_size(),
+            .                                      m_lines[idx]->get_dirty_byte_mask(),
+            .                                      m_lines[idx]->get_dirty_sector_mask());
+            .                     m_dirty--;
+            .                   }
+      357,480 ( 0.00%)          m_lines[idx]->allocate(m_config.tag(addr), m_config.block_addr(addr),
+    2,524,250 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::allocate(unsigned long long, unsigned long long, unsigned int, std::bitset<4ul>) (35,748x)
+            .                                          time, mf->get_access_sector_mask());
+            .                 }
+            .                 break;
+            .               case SECTOR_MISS:
+      216,201 ( 0.00%)        assert(m_config.m_cache_type == SECTOR);
+       72,067 ( 0.00%)        m_sector_miss++;
+      288,268 ( 0.00%)        shader_cache_access_log(m_core_id, m_type_id, 1);  // log cache misses
+      504,469 ( 0.00%)  => ???:0x00000000048d1040 (72,067x)
+      288,268 ( 0.00%)        if (m_config.m_alloc_policy == ON_MISS) {
+      432,402 ( 0.00%)          bool before = m_lines[idx]->is_modified_line();
+      704,100 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (72,067x)
+       72,067 ( 0.00%)          ((sector_cache_block *)m_lines[idx])
+      144,134 ( 0.00%)              ->allocate_sector(time, mf->get_access_sector_mask());
+      180,212 ( 0.00%)          if (before && !m_lines[idx]->is_modified_line()) {
+       34,970 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (5,154x)
+            .                     m_dirty--;
+            .                   }
+            .                 }
+            .                 break;
+            .               case RESERVATION_FAIL:
+            .                 m_res_fail++;
+            .                 shader_cache_access_log(m_core_id, m_type_id, 1);  // log cache misses
+            .                 break;
+-- line 391 ----------------------------------------
+-- line 392 ----------------------------------------
+            .               default:
+            .                 fprintf(stderr,
+            .                         "tag_array::access - Error: Unknown"
+            .                         "cache_request_status %d\n",
+            .                         status);
+            .                 abort();
+            .             }
+            .             return status;
+    5,163,768 ( 0.00%)  }
+            .           
+            .           void tag_array::fill(new_addr_type addr, unsigned time, mem_fetch *mf,
+            .                                bool is_write) {
+            .             fill(addr, time, mf->get_access_sector_mask(), mf->get_access_byte_mask(),
+            .                  is_write);
+            .           }
+            .           
+            .           void tag_array::fill(new_addr_type addr, unsigned time,
+            .                                mem_access_sector_mask_t mask,
+    1,561,892 ( 0.00%)                       mem_access_byte_mask_t byte_mask, bool is_write) {
+            .             // assert( m_config.m_alloc_policy == ON_FILL );
+            .             unsigned idx;
+      551,256 ( 0.00%)    enum cache_request_status status = probe(addr, idx, mask, is_write);
+  260,920,631 ( 0.24%)  => ???:0x00000000048cc040 (91,876x)
+            .           
+      367,504 ( 0.00%)    if (status == RESERVATION_FAIL) {
+            .               return;
+            .             }
+            .           
+      643,132 ( 0.00%)    bool before = m_lines[idx]->is_modified_line();
+      918,760 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (91,876x)
+            .             // assert(status==MISS||status==SECTOR_MISS); // MSHR should have prevented
+            .             // redundant memory request
+      183,752 ( 0.00%)    if (status == MISS) {
+       63,173 ( 0.00%)      m_lines[idx]->allocate(m_config.tag(addr), m_config.block_addr(addr), time,
+      397,137 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::allocate(unsigned long long, unsigned long long, unsigned int, std::bitset<4ul>) (5,743x)
+            .                                      mask);
+      172,266 ( 0.00%)    } else if (status == SECTOR_MISS) {
+       51,678 ( 0.00%)      assert(m_config.m_cache_type == SECTOR);
+       51,678 ( 0.00%)      ((sector_cache_block *)m_lines[idx])->allocate_sector(time, mask);
+            .             }
+      643,132 ( 0.00%)    if (before && !m_lines[idx]->is_modified_line()) {
+            .               m_dirty--;
+            .             }
+      367,504 ( 0.00%)    before = m_lines[idx]->is_modified_line();
+      918,760 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (91,876x)
+      826,884 ( 0.00%)    m_lines[idx]->fill(time, mask, byte_mask);
+    5,328,796 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::fill(unsigned int, std::bitset<4ul>, std::bitset<128ul>) (91,876x)
+      643,132 ( 0.00%)    if (m_lines[idx]->is_modified_line() && !before) {
+      918,760 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (91,876x)
+            .               m_dirty++;
+            .             }
+    1,010,636 ( 0.00%)  }
+            .           
+      689,080 ( 0.00%)  void tag_array::fill(unsigned index, unsigned time, mem_fetch *mf) {
+      393,760 ( 0.00%)    assert(m_config.m_alloc_policy == ON_MISS);
+      885,960 ( 0.00%)    bool before = m_lines[index]->is_modified_line();
+      984,400 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (98,440x)
+      689,080 ( 0.00%)    m_lines[index]->fill(time, mf->get_access_sector_mask(),
+    5,709,510 ( 0.01%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::fill(unsigned int, std::bitset<4ul>, std::bitset<128ul>) (98,440x)
+            .                                  mf->get_access_byte_mask());
+      590,640 ( 0.00%)    if (m_lines[index]->is_modified_line() && !before) {
+      984,400 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (98,440x)
+            .               m_dirty++;
+            .             }
+      689,080 ( 0.00%)  }
+            .           
+            .           // TODO: we need write back the flushed data to the upper level
+            .           void tag_array::flush() {
+            .             if (!is_used) return;
+            .           
+            .             for (unsigned i = 0; i < m_config.get_num_lines(); i++)
+            .               if (m_lines[i]->is_modified_line()) {
+            .                 for (unsigned j = 0; j < SECTOR_CHUNCK_SIZE; j++) {
+-- line 455 ----------------------------------------
+-- line 456 ----------------------------------------
+            .                   m_lines[i]->set_status(INVALID, mem_access_sector_mask_t().set(j));
+            .                 }
+            .               }
+            .           
+            .             m_dirty = 0;
+            .             is_used = false;
+            .           }
+            .           
+    1,659,822 ( 0.00%)  void tag_array::invalidate() {
+    3,315,804 ( 0.00%)    if (!is_used) return;
+            .           
+    1,312,000 ( 0.00%)    for (unsigned i = 0; i < m_config.get_num_lines(); i++)
+    4,259,840 ( 0.00%)      for (unsigned j = 0; j < SECTOR_CHUNCK_SIZE; j++)
+    7,208,960 ( 0.01%)        m_lines[i]->set_status(INVALID, mem_access_sector_mask_t().set(j));
+   60,293,120 ( 0.06%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_status(cache_block_state, std::bitset<4ul>) (1,310,720x)
+            .           
+          320 ( 0.00%)    m_dirty = 0;
+          320 ( 0.00%)    is_used = false;
+    1,659,502 ( 0.00%)  }
+            .           
+            .           float tag_array::windowed_miss_rate() const {
+            .             unsigned n_access = m_access - m_prev_snapshot_access;
+            .             unsigned n_miss = (m_miss + m_sector_miss) - m_prev_snapshot_miss;
+            .             // unsigned n_pending_hit = m_pending_hit - m_prev_snapshot_pending_hit;
+            .           
+            .             float missrate = 0.0f;
+            .             if (n_access != 0) missrate = (float)(n_miss + m_sector_miss) / n_access;
+-- line 481 ----------------------------------------
+-- line 507 ----------------------------------------
+            .                                     unsigned &total_res_fail) const {
+            .             // Update statistics from the tag array
+            .             total_access = m_access;
+            .             total_misses = (m_miss + m_sector_miss);
+            .             total_hit_res = m_pending_hit;
+            .             total_res_fail = m_res_fail;
+            .           }
+            .           
+      619,736 ( 0.00%)  bool was_write_sent(const std::list<cache_event> &events) {
+            .             for (std::list<cache_event>::const_iterator e = events.begin();
+    1,950,148 ( 0.00%)         e != events.end(); e++) {
+      219,380 ( 0.00%)      if ((*e).m_cache_event_type == WRITE_REQUEST_SENT) return true;
+            .             }
+    1,224,472 ( 0.00%)    return false;
+        7,500 ( 0.00%)  }
+            .           
+            .           bool was_writeback_sent(const std::list<cache_event> &events,
+      437,940 ( 0.00%)                          cache_event &wb_event) {
+            .             for (std::list<cache_event>::const_iterator e = events.begin();
+    1,419,760 ( 0.00%)         e != events.end(); e++) {
+      317,820 ( 0.00%)      if ((*e).m_cache_event_type == WRITE_BACK_REQUEST_SENT) {
+            .                 wb_event = *e;
+            .                 return true;
+            .               }
+            .             }
+      437,940 ( 0.00%)    return false;
+      437,940 ( 0.00%)  }
+            .           
+      619,736 ( 0.00%)  bool was_read_sent(const std::list<cache_event> &events) {
+            .             for (std::list<cache_event>::const_iterator e = events.begin();
+    1,768,268 ( 0.00%)         e != events.end(); e++) {
+      310,320 ( 0.00%)      if ((*e).m_cache_event_type == READ_REQUEST_SENT) return true;
+            .             }
+    1,042,592 ( 0.00%)    return false;
+       98,440 ( 0.00%)  }
+            .           
+        1,875 ( 0.00%)  bool was_writeallocate_sent(const std::list<cache_event> &events) {
+            .             for (std::list<cache_event>::const_iterator e = events.begin();
+        5,625 ( 0.00%)         e != events.end(); e++) {
+            .               if ((*e).m_cache_event_type == WRITE_ALLOCATE_SENT) return true;
+            .             }
+        3,750 ( 0.00%)    return false;
+            .           }
+            .           /****************************************************************** MSHR
+            .            * ******************************************************************/
+            .           
+            .           /// Checks if there is a pending request to the lower memory level already
+      428,565 ( 0.00%)  bool mshr_table::probe(new_addr_type block_addr) const {
+            .             table::const_iterator a = m_data.find(block_addr);
+            .             return a != m_data.end();
+      330,125 ( 0.00%)  }
+            .           
+            .           /// Checks if there is space for tracking a new memory access
+    2,142,057 ( 0.00%)  bool mshr_table::full(new_addr_type block_addr) const {
+            .             table::const_iterator i = m_data.find(block_addr);
+      660,250 ( 0.00%)    if (i != m_data.end())
+      990,375 ( 0.00%)      return i->second.m_list.size() >= m_max_merged;
+            .             else
+      295,320 ( 0.00%)      return m_data.size() >= m_num_entries;
+      856,746 ( 0.00%)  }
+            .           
+            .           /// Add or merge this access
+    4,285,650 ( 0.00%)  void mshr_table::add(new_addr_type block_addr, mem_fetch *mf) {
+            .             m_data[block_addr].m_list.push_back(mf);
+    1,285,695 ( 0.00%)    assert(m_data.size() <= m_num_entries);
+    1,285,695 ( 0.00%)    assert(m_data[block_addr].m_list.size() <= m_max_merged);
+            .             // indicate that this MSHR entry contains an atomic operation
+    1,714,260 ( 0.00%)    if (mf->isatomic()) {
+    3,429,224 ( 0.00%)  => ???:0x00000000048d0510 (428,565x)
+            .               m_data[block_addr].m_has_atomic = true;
+            .             }
+    2,999,955 ( 0.00%)  }
+            .           
+            .           /// check is_read_after_write_pending
+            .           bool mshr_table::is_read_after_write_pending(new_addr_type block_addr) {
+            .             std::list<mem_fetch *> my_list = m_data[block_addr].m_list;
+            .             bool write_found = false;
+            .             for (std::list<mem_fetch *>::iterator it = my_list.begin();
+            .                  it != my_list.end(); ++it) {
+            .               if ((*it)->is_write())  // Pending Write Request
+-- line 585 ----------------------------------------
+-- line 587 ----------------------------------------
+            .               else if (write_found)  // Pending Read Request and we found previous Write
+            .                 return true;
+            .             }
+            .           
+            .             return false;
+            .           }
+            .           
+            .           /// Accept a new cache fill response: mark entry ready for processing
+      885,960 ( 0.00%)  void mshr_table::mark_ready(new_addr_type block_addr, bool &has_atomic) {
+            .             assert(!busy());
+            .             table::iterator a = m_data.find(block_addr);
+      196,880 ( 0.00%)    assert(a != m_data.end());
+            .             m_current_response.push_back(block_addr);
+      196,880 ( 0.00%)    has_atomic = a->second.m_has_atomic;
+      196,880 ( 0.00%)    assert(m_current_response.size() <= m_data.size());
+      689,080 ( 0.00%)  }
+            .           
+            .           /// Returns next ready access
+    3,428,520 ( 0.00%)  mem_fetch *mshr_table::next_access() {
+      857,130 ( 0.00%)    assert(access_ready());
+      857,130 ( 0.00%)    new_addr_type block_addr = m_current_response.front();
+      857,130 ( 0.00%)    assert(!m_data[block_addr].m_list.empty());
+      857,130 ( 0.00%)    mem_fetch *result = m_data[block_addr].m_list.front();
+            .             m_data[block_addr].m_list.pop_front();
+      857,130 ( 0.00%)    if (m_data[block_addr].m_list.empty()) {
+            .               // release entry
+            .               m_data.erase(block_addr);
+            .               m_current_response.pop_front();
+            .             }
+       98,440 ( 0.00%)    return result;
+    5,142,780 ( 0.00%)  }
+            .           
+        2,560 ( 0.00%)  void mshr_table::display(FILE *fp) const {
+            .             fprintf(fp, "MSHR contents\n");
+          512 ( 0.00%)    for (table::const_iterator e = m_data.begin(); e != m_data.end(); ++e) {
+            .               unsigned block_addr = e->first;
+            .               fprintf(fp, "MSHR: tag=0x%06x, atomic=%d %zu entries : ", block_addr,
+            .                       e->second.m_has_atomic, e->second.m_list.size());
+            .               if (!e->second.m_list.empty()) {
+            .                 mem_fetch *mf = e->second.m_list.front();
+            .                 fprintf(fp, "%p :", mf);
+            .                 mf->print(fp);
+            .               } else {
+            .                 fprintf(fp, " no memory requests???\n");
+            .               }
+            .             }
+        2,048 ( 0.00%)  }
+            .           /***************************************************************** Caches
+            .            * *****************************************************************/
+          398 ( 0.00%)  cache_stats::cache_stats() {
+            .             m_cache_port_available_cycles = 0;
+            .             m_cache_data_port_busy_cycles = 0;
+            .             m_cache_fill_port_busy_cycles = 0;
+          398 ( 0.00%)  }
+            .           
+      423,598 ( 0.00%)  void cache_stats::clear() {
+            .             ///
+            .             /// Zero out all current cache statistics
+            .             ///
+            .             m_stats.clear();
+            .             m_stats_pw.clear();
+            .             m_fail_stats.clear();
+            .           
+            .             m_cache_port_available_cycles = 0;
+            .             m_cache_data_port_busy_cycles = 0;
+            .             m_cache_fill_port_busy_cycles = 0;
+      363,084 ( 0.00%)  }
+            .           
+            .           void cache_stats::clear_pw() {
+            .             ///
+            .             /// Zero out per-window cache statistics
+            .             ///
+            .             m_stats_pw.clear();
+            .           }
+            .           
+            .           void cache_stats::inc_stats(int access_type, int access_outcome,
+   14,247,915 ( 0.01%)                              unsigned long long streamID) {
+            .             ///
+            .             /// Increment the stat corresponding to (access_type, access_outcome) by 1.
+            .             ///
+    3,799,444 ( 0.00%)    if (!check_valid(access_type, access_outcome))
+    8,549,501 ( 0.01%)  => ???:0x00000000048ce650 (949,861x)
+            .               assert(0 && "Unknown cache access type or access outcome");
+            .           
+            .             if (m_stats.find(streamID) == m_stats.end()) {
+            .               std::vector<std::vector<unsigned long long>> new_val;
+            .               new_val.resize(NUM_MEM_ACCESS_TYPE);
+            .               for (unsigned j = 0; j < NUM_MEM_ACCESS_TYPE; ++j) {
+        1,584 ( 0.00%)        new_val[j].resize(NUM_CACHE_REQUEST_STATUS, 0);
+            .               }
+            .               m_stats.insert(std::pair<unsigned long long,
+            .                                        std::vector<std::vector<unsigned long long>>>(
+            .                   streamID, new_val));
+            .             }
+    1,899,722 ( 0.00%)    m_stats.at(streamID)[access_type][access_outcome]++;
+   10,448,471 ( 0.01%)  }
+            .           
+            .           void cache_stats::inc_stats_pw(int access_type, int access_outcome,
+    9,296,040 ( 0.01%)                                 unsigned long long streamID) {
+            .             ///
+            .             /// Increment the corresponding per-window cache stat
+            .             ///
+    2,478,944 ( 0.00%)    if (!check_valid(access_type, access_outcome))
+    5,577,624 ( 0.01%)  => ???:0x00000000048ce650 (619,736x)
+            .               assert(0 && "Unknown cache access type or access outcome");
+            .           
+            .             if (m_stats_pw.find(streamID) == m_stats_pw.end()) {
+            .               std::vector<std::vector<unsigned long long>> new_val;
+            .               new_val.resize(NUM_MEM_ACCESS_TYPE);
+            .               for (unsigned j = 0; j < NUM_MEM_ACCESS_TYPE; ++j) {
+        1,584 ( 0.00%)        new_val[j].resize(NUM_CACHE_REQUEST_STATUS, 0);
+            .               }
+            .               m_stats_pw.insert(std::pair<unsigned long long,
+            .                                           std::vector<std::vector<unsigned long long>>>(
+            .                   streamID, new_val));
+            .             }
+    1,239,472 ( 0.00%)    m_stats_pw.at(streamID)[access_type][access_outcome]++;
+    6,817,096 ( 0.01%)  }
+            .           
+            .           void cache_stats::inc_fail_stats(int access_type, int fail_outcome,
+      689,760 ( 0.00%)                                   unsigned long long streamID) {
+      183,936 ( 0.00%)    if (!check_fail_valid(access_type, fail_outcome))
+      414,644 ( 0.00%)  => ???:0x00000000048d13a0 (45,984x)
+            .               assert(0 && "Unknown cache access type or access fail");
+            .           
+            .             if (m_fail_stats.find(streamID) == m_fail_stats.end()) {
+            .               std::vector<std::vector<unsigned long long>> new_val;
+            .               new_val.resize(NUM_MEM_ACCESS_TYPE);
+            .               for (unsigned j = 0; j < NUM_MEM_ACCESS_TYPE; ++j) {
+          880 ( 0.00%)        new_val[j].resize(NUM_CACHE_RESERVATION_FAIL_STATUS, 0);
+            .               }
+            .               m_fail_stats.insert(std::pair<unsigned long long,
+            .                                             std::vector<std::vector<unsigned long long>>>(
+            .                   streamID, new_val));
+            .             }
+       91,968 ( 0.00%)    m_fail_stats.at(streamID)[access_type][fail_outcome]++;
+      505,824 ( 0.00%)  }
+            .           
+            .           enum cache_request_status cache_stats::select_stats_status(
+    1,239,472 ( 0.00%)      enum cache_request_status probe, enum cache_request_status access) const {
+            .             ///
+            .             /// This function selects how the cache access outcome should be counted.
+            .             /// HIT_RESERVED is considered as a MISS in the cores, however, it should be
+            .             /// counted as a HIT_RESERVED in the caches.
+            .             ///
+    3,828,024 ( 0.00%)    if (probe == HIT_RESERVED && access != RESERVATION_FAIL)
+      674,540 ( 0.00%)      return probe;
+    1,578,072 ( 0.00%)    else if (probe == SECTOR_MISS && access == MISS)
+      288,268 ( 0.00%)      return probe;
+            .             else
+      435,088 ( 0.00%)      return access;
+    1,095,338 ( 0.00%)  }
+            .           
+            .           unsigned long long &cache_stats::operator()(int access_type, int access_outcome,
+            .                                                       bool fail_outcome,
+            .                                                       unsigned long long streamID) {
+            .             ///
+            .             /// Simple method to read/modify the stat corresponding to (access_type,
+            .             /// access_outcome) Used overloaded () to avoid the need for separate
+            .             /// read/write member functions
+-- line 743 ----------------------------------------
+-- line 752 ----------------------------------------
+            .                 assert(0 && "Unknown cache access type or access outcome");
+            .           
+            .               return m_stats.at(streamID)[access_type][access_outcome];
+            .             }
+            .           }
+            .           
+            .           unsigned long long cache_stats::operator()(int access_type, int access_outcome,
+            .                                                      bool fail_outcome,
+      923,560 ( 0.00%)                                             unsigned long long streamID) const {
+            .             ///
+            .             /// Const accessor into m_stats.
+            .             ///
+      184,712 ( 0.00%)    if (fail_outcome) {
+      236,852 ( 0.00%)      if (!check_fail_valid(access_type, access_outcome))
+      156,420 ( 0.00%)  => ???:0x00000000048d13a0 (17,380x)
+            .                 assert(0 && "Unknown cache access type or fail outcome");
+            .           
+            .               return m_fail_stats.at(streamID)[access_type][access_outcome];
+            .             } else {
+      224,928 ( 0.00%)      if (!check_valid(access_type, access_outcome))
+      674,784 ( 0.00%)  => ???:0x00000000048ce650 (74,976x)
+            .                 assert(0 && "Unknown cache access type or access outcome");
+            .           
+      184,712 ( 0.00%)      return m_stats.at(streamID)[access_type][access_outcome];
+            .             }
+      554,136 ( 0.00%)  }
+            .           
+            .           cache_stats cache_stats::operator+(const cache_stats &cs) {
+            .             ///
+            .             /// Overloaded + operator to allow for simple stat accumulation
+            .             ///
+            .             cache_stats ret;
+            .             for (auto iter = m_stats.begin(); iter != m_stats.end(); ++iter) {
+            .               unsigned long long streamID = iter->first;
+-- line 783 ----------------------------------------
+-- line 853 ----------------------------------------
+            .                 m_cache_port_available_cycles + cs.m_cache_port_available_cycles;
+            .             ret.m_cache_data_port_busy_cycles =
+            .                 m_cache_data_port_busy_cycles + cs.m_cache_data_port_busy_cycles;
+            .             ret.m_cache_fill_port_busy_cycles =
+            .                 m_cache_fill_port_busy_cycles + cs.m_cache_fill_port_busy_cycles;
+            .             return ret;
+            .           }
+            .           
+       15,360 ( 0.00%)  cache_stats &cache_stats::operator+=(const cache_stats &cs) {
+            .             ///
+            .             /// Overloaded += operator to allow for simple stat accumulation
+            .             ///
+        4,800 ( 0.00%)    for (auto iter = cs.m_stats.begin(); iter != cs.m_stats.end(); ++iter) {
+        1,152 ( 0.00%)      unsigned long long streamID = iter->first;
+            .               if (m_stats.find(streamID) == m_stats.end()) {
+            .                 m_stats.insert(std::pair<unsigned long long,
+            .                                          std::vector<std::vector<unsigned long long>>>(
+            .                     streamID, cs.m_stats.at(streamID)));
+            .               } else {
+       31,808 ( 0.00%)        for (unsigned type = 0; type < NUM_MEM_ACCESS_TYPE; ++type) {
+      112,464 ( 0.00%)          for (unsigned status = 0; status < NUM_CACHE_REQUEST_STATUS; ++status) {
+       37,488 ( 0.00%)            m_stats.at(streamID)[type][status] +=
+      237,424 ( 0.00%)                cs(type, status, false, streamID);
+    2,100,032 ( 0.00%)  => ???:0x00000000048cfc40 (37,488x)
+            .                   }
+            .                 }
+            .               }
+            .             }
+        4,800 ( 0.00%)    for (auto iter = cs.m_stats_pw.begin(); iter != cs.m_stats_pw.end(); ++iter) {
+        1,152 ( 0.00%)      unsigned long long streamID = iter->first;
+            .               if (m_stats_pw.find(streamID) == m_stats_pw.end()) {
+            .                 m_stats_pw.insert(std::pair<unsigned long long,
+            .                                             std::vector<std::vector<unsigned long long>>>(
+            .                     streamID, cs.m_stats_pw.at(streamID)));
+            .               } else {
+       31,808 ( 0.00%)        for (unsigned type = 0; type < NUM_MEM_ACCESS_TYPE; ++type) {
+      112,464 ( 0.00%)          for (unsigned status = 0; status < NUM_CACHE_REQUEST_STATUS; ++status) {
+       37,488 ( 0.00%)            m_stats_pw.at(streamID)[type][status] +=
+      237,424 ( 0.00%)                cs(type, status, false, streamID);
+    2,099,328 ( 0.00%)  => ???:0x00000000048cfc40 (37,488x)
+            .                   }
+            .                 }
+            .               }
+            .             }
+        4,032 ( 0.00%)    for (auto iter = cs.m_fail_stats.begin(); iter != cs.m_fail_stats.end();
+            .                  ++iter) {
+          640 ( 0.00%)      unsigned long long streamID = iter->first;
+            .               if (m_fail_stats.find(streamID) == m_fail_stats.end()) {
+            .                 m_fail_stats.insert(
+            .                     std::pair<unsigned long long,
+            .                               std::vector<std::vector<unsigned long long>>>(
+            .                         streamID, cs.m_fail_stats.at(streamID)));
+            .               } else {
+       17,696 ( 0.00%)        for (unsigned type = 0; type < NUM_MEM_ACCESS_TYPE; ++type) {
+       52,140 ( 0.00%)          for (unsigned status = 0; status < NUM_CACHE_RESERVATION_FAIL_STATUS;
+            .                        ++status) {
+       17,380 ( 0.00%)            m_fail_stats.at(streamID)[type][status] +=
+      107,756 ( 0.00%)                cs(type, status, true, streamID);
+      973,280 ( 0.00%)  => ???:0x00000000048cfc40 (17,380x)
+            .                   }
+            .                 }
+            .               }
+            .             }
+        6,144 ( 0.00%)    m_cache_port_available_cycles += cs.m_cache_port_available_cycles;
+            .             m_cache_data_port_busy_cycles += cs.m_cache_data_port_busy_cycles;
+        3,072 ( 0.00%)    m_cache_fill_port_busy_cycles += cs.m_cache_fill_port_busy_cycles;
+            .             return *this;
+       18,432 ( 0.00%)  }
+            .           
+            .           void cache_stats::print_stats(FILE *fout, unsigned long long streamID,
+          120 ( 0.00%)                                const char *cache_name) const {
+            .             ///
+            .             /// For a given CUDA stream, print out each non-zero cache statistic for every
+            .             /// memory access type and status "cache_name" defaults to "Cache_stats" when
+            .             /// no argument is provided, otherwise the provided name is used. The printed
+            .             /// format is
+            .             /// "<cache_name>[<request_type>][<request_status>] = <stat_value>"
+            .             /// Specify streamID to be -1 to print every stream.
+            .           
+            .             std::vector<unsigned> total_access;
+            .             std::string m_cache_name = cache_name;
+           32 ( 0.00%)    for (auto iter = m_stats.begin(); iter != m_stats.end(); ++iter) {
+           16 ( 0.00%)      unsigned long long streamid = iter->first;
+            .               // when streamID is specified, skip stats for all other streams, otherwise,
+            .               // print stats from all streams
+          232 ( 0.00%)      if ((streamID != -1) && (streamid != streamID)) continue;
+            .               total_access.clear();
+           16 ( 0.00%)      total_access.resize(NUM_MEM_ACCESS_TYPE, 0);
+          448 ( 0.00%)      for (unsigned type = 0; type < NUM_MEM_ACCESS_TYPE; ++type) {
+        2,464 ( 0.00%)        for (unsigned status = 0; status < NUM_CACHE_REQUEST_STATUS; ++status) {
+        4,752 ( 0.00%)          fprintf(fout, "\t%s[%s][%s] = %llu\n", m_cache_name.c_str(),
+        5,612 ( 0.00%)  => ???:0x00000000048d1740 (528x)
+        4,752 ( 0.00%)  => ???:0x00000000048c8ae0 (528x)
+            .                           mem_access_type_str((enum mem_access_type)type),
+            .                           cache_request_status_str((enum cache_request_status)status),
+            .                           m_stats.at(streamid)[type][status]);
+            .           
+        1,584 ( 0.00%)          if (status != RESERVATION_FAIL && status != MSHR_HIT)
+            .                     // MSHR_HIT is a special type of SECTOR_MISS
+            .                     // so its already included in the SECTOR_MISS
+        3,520 ( 0.00%)            total_access[type] += m_stats.at(streamid)[type][status];
+            .                 }
+            .               }
+            .               for (unsigned type = 0; type < NUM_MEM_ACCESS_TYPE; ++type) {
+          352 ( 0.00%)        if (total_access[type] > 0)
+           48 ( 0.00%)          fprintf(fout, "\t%s[%s][%s] = %u\n", m_cache_name.c_str(),
+          144 ( 0.00%)  => ???:0x00000000048c8ae0 (16x)
+            .                           mem_access_type_str((enum mem_access_type)type), "TOTAL_ACCESS",
+            .                           total_access[type]);
+            .               }
+            .             }
+           56 ( 0.00%)  }
+            .           
+            .           void cache_stats::print_fail_stats(FILE *fout, unsigned long long streamID,
+          112 ( 0.00%)                                     const char *cache_name) const {
+            .             std::string m_cache_name = cache_name;
+           28 ( 0.00%)    for (auto iter = m_fail_stats.begin(); iter != m_fail_stats.end(); ++iter) {
+            8 ( 0.00%)      unsigned long long streamid = iter->first;
+            .               // when streamID is specified, skip stats for all other streams, otherwise,
+            .               // print stats from all streams
+           40 ( 0.00%)      if ((streamID != -1) && (streamid != streamID)) continue;
+          632 ( 0.00%)      for (unsigned type = 0; type < NUM_MEM_ACCESS_TYPE; ++type) {
+          924 ( 0.00%)        for (unsigned fail = 0; fail < NUM_CACHE_RESERVATION_FAIL_STATUS;
+            .                      ++fail) {
+          880 ( 0.00%)          if (m_fail_stats.at(streamid)[type][fail] > 0) {
+           36 ( 0.00%)            fprintf(
+          932 ( 0.00%)  => ???:0x00000000048cf5c0 (4x)
+           36 ( 0.00%)  => ???:0x00000000048c8ae0 (4x)
+            .                         fout, "\t%s[%s][%s] = %llu\n", m_cache_name.c_str(),
+            .                         mem_access_type_str((enum mem_access_type)type),
+            .                         cache_fail_status_str((enum cache_reservation_fail_reason)fail),
+            .                         m_fail_stats.at(streamid)[type][fail]);
+            .                   }
+            .                 }
+            .               }
+            .             }
+           88 ( 0.00%)  }
+            .           
+            .           void cache_sub_stats::print_port_stats(FILE *fout,
+           64 ( 0.00%)                                         const char *cache_name) const {
+            .             float data_port_util = 0.0f;
+           24 ( 0.00%)    if (port_available_cycles > 0) {
+           80 ( 0.00%)      data_port_util = (float)data_port_busy_cycles / port_available_cycles;
+            .             }
+            8 ( 0.00%)    fprintf(fout, "%s_data_port_util = %.3f\n", cache_name, data_port_util);
+            .             float fill_port_util = 0.0f;
+           32 ( 0.00%)    if (port_available_cycles > 0) {
+           80 ( 0.00%)      fill_port_util = (float)fill_port_busy_cycles / port_available_cycles;
+            .             }
+            8 ( 0.00%)    fprintf(fout, "%s_fill_port_util = %.3f\n", cache_name, fill_port_util);
+           24 ( 0.00%)  }
+            .           
+            .           unsigned long long cache_stats::get_stats(
+            .               enum mem_access_type *access_type, unsigned num_access_type,
+            .               enum cache_request_status *access_status,
+            .               unsigned num_access_status) const {
+            .             ///
+            .             /// Returns a sum of the stats corresponding to each "access_type" and
+            .             /// "access_status" pair. "access_type" is an array of "num_access_type"
+-- line 1003 ----------------------------------------
+-- line 1013 ----------------------------------------
+            .                     assert(0 && "Unknown cache access type or access outcome");
+            .                   total += m_stats.at(streamID)[access_type[type]][access_status[status]];
+            .                 }
+            .               }
+            .             }
+            .             return total;
+            .           }
+            .           
+       15,360 ( 0.00%)  void cache_stats::get_sub_stats(struct cache_sub_stats &css) const {
+            .             ///
+            .             /// Overwrites "css" with the appropriate statistics from this cache.
+            .             ///
+            .             struct cache_sub_stats t_css;
+            .             t_css.clear();
+            .           
+        7,680 ( 0.00%)    for (auto iter = m_stats.begin(); iter != m_stats.end(); ++iter) {
+        1,728 ( 0.00%)      unsigned long long streamID = iter->first;
+       19,008 ( 0.00%)      for (unsigned type = 0; type < NUM_MEM_ACCESS_TYPE; ++type) {
+       69,696 ( 0.00%)        for (unsigned status = 0; status < NUM_CACHE_REQUEST_STATUS; ++status) {
+      103,680 ( 0.00%)          if (status == HIT || status == MISS || status == SECTOR_MISS ||
+            .                       status == HIT_RESERVED)
+       50,688 ( 0.00%)            t_css.accesses += m_stats.at(streamID)[type][status];
+            .           
+       63,360 ( 0.00%)          if (status == MISS || status == SECTOR_MISS)
+       25,344 ( 0.00%)            t_css.misses += m_stats.at(streamID)[type][status];
+            .           
+       31,680 ( 0.00%)          if (status == HIT_RESERVED)
+       12,672 ( 0.00%)            t_css.pending_hits += m_stats.at(streamID)[type][status];
+            .           
+       31,680 ( 0.00%)          if (status == RESERVATION_FAIL)
+       12,672 ( 0.00%)            t_css.res_fails += m_stats.at(streamID)[type][status];
+            .                 }
+            .               }
+            .             }
+            .           
+        1,536 ( 0.00%)    t_css.port_available_cycles = m_cache_port_available_cycles;
+            .             t_css.data_port_busy_cycles = m_cache_data_port_busy_cycles;
+        1,536 ( 0.00%)    t_css.fill_port_busy_cycles = m_cache_fill_port_busy_cycles;
+            .           
+        9,216 ( 0.00%)    css = t_css;
+       12,288 ( 0.00%)  }
+            .           
+            .           void cache_stats::get_sub_stats_pw(struct cache_sub_stats_pw &css) const {
+            .             ///
+            .             /// Overwrites "css" with the appropriate statistics from this cache.
+            .             ///
+            .             struct cache_sub_stats_pw t_css;
+            .             t_css.clear();
+            .           
+-- line 1061 ----------------------------------------
+-- line 1104 ----------------------------------------
+            .                   }
+            .                 }
+            .               }
+            .             }
+            .           
+            .             css = t_css;
+            .           }
+            .           
+    1,644,573 ( 0.00%)  bool cache_stats::check_valid(int type, int status) const {
+            .             ///
+            .             /// Verify a valid access_type/access_status
+            .             ///
+    8,222,865 ( 0.01%)    if ((type >= 0) && (type < NUM_MEM_ACCESS_TYPE) && (status >= 0) &&
+            .                 (status < NUM_CACHE_REQUEST_STATUS))
+            .               return true;
+            .             else
+            .               return false;
+    1,644,573 ( 0.00%)  }
+            .           
+       63,364 ( 0.00%)  bool cache_stats::check_fail_valid(int type, int fail) const {
+            .             ///
+            .             /// Verify a valid access_type/access_status
+            .             ///
+      316,820 ( 0.00%)    if ((type >= 0) && (type < NUM_MEM_ACCESS_TYPE) && (fail >= 0) &&
+            .                 (fail < NUM_CACHE_RESERVATION_FAIL_STATUS))
+            .               return true;
+            .             else
+            .               return false;
+       63,364 ( 0.00%)  }
+            .           
+            .           void cache_stats::sample_cache_port_utility(bool data_port_busy,
+    6,509,132 ( 0.01%)                                              bool fill_port_busy) {
+    6,509,132 ( 0.01%)    m_cache_port_available_cycles += 1;
+   13,018,264 ( 0.01%)    if (data_port_busy) {
+      135,812 ( 0.00%)      m_cache_data_port_busy_cycles += 1;
+            .             }
+   13,018,264 ( 0.01%)    if (fill_port_busy) {
+       98,440 ( 0.00%)      m_cache_fill_port_busy_cycles += 1;
+            .             }
+    6,509,132 ( 0.01%)  }
+            .           
+          304 ( 0.00%)  baseline_cache::bandwidth_management::bandwidth_management(cache_config &config)
+          304 ( 0.00%)      : m_config(config) {
+          304 ( 0.00%)    m_data_port_occupied_cycles = 0;
+            .             m_fill_port_occupied_cycles = 0;
+          304 ( 0.00%)  }
+            .           
+            .           /// use the data port based on the outcome and events generated by the mem_fetch
+            .           /// request
+            .           void baseline_cache::bandwidth_management::use_data_port(
+            .               mem_fetch *mf, enum cache_request_status outcome,
+    2,478,944 ( 0.00%)      const std::list<cache_event> &events) {
+            .             unsigned data_size = mf->get_data_size();
+    1,239,472 ( 0.00%)    unsigned port_width = m_config.m_data_port_width;
+    3,098,680 ( 0.00%)    switch (outcome) {
+            .               case HIT: {
+      271,624 ( 0.00%)        unsigned data_cycles =
+            .                     data_size / port_width + ((data_size % port_width > 0) ? 1 : 0);
+      543,248 ( 0.00%)        m_data_port_occupied_cycles += data_cycles;
+            .               } break;
+            .               case HIT_RESERVED:
+            .               case MISS: {
+            .                 // the data array is accessed to read out the entire line for write-back
+            .                 // in case of sector cache we need to write bank only the modified sectors
+            .                 cache_event ev(WRITE_BACK_REQUEST_SENT);
+    1,751,760 ( 0.00%)        if (was_writeback_sent(events, ev)) {
+    4,472,108 ( 0.00%)  => ???:0x00000000048cb4c0 (437,940x)
+            .                   unsigned data_cycles = ev.m_evicted_block.m_modified_size / port_width;
+            .                   m_data_port_occupied_cycles += data_cycles;
+            .                 }
+            .               } break;
+            .               case SECTOR_MISS:
+            .               case RESERVATION_FAIL:
+            .                 // Does not consume any port bandwidth
+            .                 break;
+            .               default:
+            .                 assert(0);
+            .                 break;
+            .             }
+    4,338,152 ( 0.00%)  }
+            .           
+            .           /// use the fill port
+       98,440 ( 0.00%)  void baseline_cache::bandwidth_management::use_fill_port(mem_fetch *mf) {
+            .             // assume filling the entire line with the returned request
+      393,760 ( 0.00%)    unsigned fill_cycles = m_config.get_atom_sz() / m_config.m_data_port_width;
+      196,880 ( 0.00%)    m_fill_port_occupied_cycles += fill_cycles;
+            .           }
+            .           
+            .           /// called every cache cycle to free up the ports
+   13,018,264 ( 0.01%)  void baseline_cache::bandwidth_management::replenish_port_bandwidth() {
+   19,527,396 ( 0.02%)    if (m_data_port_occupied_cycles > 0) {
+      271,624 ( 0.00%)      m_data_port_occupied_cycles -= 1;
+            .             }
+    6,373,320 ( 0.01%)    assert(m_data_port_occupied_cycles >= 0);
+            .           
+   19,527,396 ( 0.02%)    if (m_fill_port_occupied_cycles > 0) {
+      196,880 ( 0.00%)      m_fill_port_occupied_cycles -= 1;
+            .             }
+    6,410,692 ( 0.01%)    assert(m_fill_port_occupied_cycles >= 0);
+   13,018,264 ( 0.01%)  }
+            .           
+            .           /// query for data port availability
+    6,595,384 ( 0.01%)  bool baseline_cache::bandwidth_management::data_port_free() const {
+   19,786,152 ( 0.02%)    return (m_data_port_occupied_cycles == 0);
+    6,595,384 ( 0.01%)  }
+            .           
+            .           /// query for fill port availability
+    6,607,572 ( 0.01%)  bool baseline_cache::bandwidth_management::fill_port_free() const {
+   19,822,716 ( 0.02%)    return (m_fill_port_occupied_cycles == 0);
+    6,607,572 ( 0.01%)  }
+            .           
+            .           /// Sends next request to lower level of memory
+   32,545,660 ( 0.03%)  void baseline_cache::cycle() {
+   13,018,264 ( 0.01%)    if (!m_miss_queue.empty()) {
+      105,940 ( 0.00%)      mem_fetch *mf = m_miss_queue.front();
+      635,640 ( 0.00%)      if (!m_memport->full(mf->size(), mf->get_is_write())) {
+    5,867,532 ( 0.01%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.h:shader_memory_interface::full(unsigned int, bool) const (86,252x)
+      196,880 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/l2cache.h:L2interface::full(unsigned int, bool) const (19,688x)
+            .                 m_miss_queue.pop_front();
+      529,700 ( 0.00%)        m_memport->push(mf);
+   48,691,791 ( 0.05%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.h:shader_memory_interface::push(mem_fetch*) (86,252x)
+    2,128,473 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/l2cache.h:L2interface::push(mem_fetch*) (19,688x)
+            .               }
+            .             }
+   32,545,660 ( 0.03%)    bool data_port_busy = !m_bandwidth_management.data_port_free();
+   45,564,864 ( 0.04%)  => ???:0x00000000048ca690 (6,509,132x)
+   19,527,396 ( 0.02%)    bool fill_port_busy = !m_bandwidth_management.fill_port_free();
+   45,564,828 ( 0.04%)  => ???:0x00000000048c8f50 (6,509,132x)
+   26,036,528 ( 0.02%)    m_stats.sample_cache_port_utility(data_port_busy, fill_port_busy);
+   58,817,260 ( 0.05%)  => ???:0x00000000048cc8e0 (6,509,132x)
+   13,018,264 ( 0.01%)    m_bandwidth_management.replenish_port_bandwidth();
+   91,363,060 ( 0.08%)  => ???:0x00000000048cdef0 (6,509,132x)
+   19,527,396 ( 0.02%)  }
+            .           
+            .           /// Interface for response from lower memory level (model bandwidth restictions
+            .           /// in caller)
+    1,181,280 ( 0.00%)  void baseline_cache::fill(mem_fetch *mf, unsigned time) {
+      492,200 ( 0.00%)    if (m_config.m_mshr_type == SECTOR_ASSOC) {
+            .               assert(mf->get_original_mf());
+            .               extra_mf_fields_lookup::iterator e =
+            .                   m_extra_mf_fields.find(mf->get_original_mf());
+            .               assert(e != m_extra_mf_fields.end());
+            .               e->second.pending_read--;
+            .           
+            .               if (e->second.pending_read > 0) {
+            .                 // wait for the other requests to come back
+-- line 1240 ----------------------------------------
+-- line 1244 ----------------------------------------
+            .                 mem_fetch *temp = mf;
+            .                 mf = mf->get_original_mf();
+            .                 delete temp;
+            .               }
+            .             }
+            .           
+            .             extra_mf_fields_lookup::iterator e = m_extra_mf_fields.find(mf);
+            .             assert(e != m_extra_mf_fields.end());
+      295,320 ( 0.00%)    assert(e->second.m_valid);
+            .             mf->set_data_size(e->second.m_data_size);
+            .             mf->set_addr(e->second.m_addr);
+      393,760 ( 0.00%)    if (m_config.m_alloc_policy == ON_MISS)
+      590,640 ( 0.00%)      m_tag_array->fill(e->second.m_cache_index, time, mf);
+   12,108,846 ( 0.01%)  => ???:0x00000000048ce190 (98,440x)
+            .             else if (m_config.m_alloc_policy == ON_FILL) {
+            .               m_tag_array->fill(e->second.m_block_addr, time, mf, mf->is_write());
+            .             } else
+            .               abort();
+       98,440 ( 0.00%)    bool has_atomic = false;
+      393,760 ( 0.00%)    m_mshrs.mark_ready(e->second.m_block_addr, has_atomic);
+   12,746,858 ( 0.01%)  => ???:0x00000000048c9790 (98,440x)
+      196,880 ( 0.00%)    if (has_atomic) {
+            .               assert(m_config.m_alloc_policy == ON_MISS);
+            .               cache_block_t *block = m_tag_array->get_block(e->second.m_cache_index);
+            .               if (!block->is_modified_line()) {
+            .                 m_tag_array->inc_dirty();
+            .               }
+            .               block->set_status(MODIFIED,
+            .                                 mf->get_access_sector_mask());  // mark line as dirty for
+            .                                                                 // atomic operation
+            .               block->set_byte_mask(mf);
+            .             }
+            .             m_extra_mf_fields.erase(mf);
+      295,320 ( 0.00%)    m_bandwidth_management.use_fill_port(mf);
+    1,083,800 ( 0.00%)  => ???:0x00000000048d0f60 (98,440x)
+    1,082,840 ( 0.00%)  }
+            .           
+            .           /// Checks if mf is waiting to be filled by lower memory level
+       19,688 ( 0.00%)  bool baseline_cache::waiting_for_fill(mem_fetch *mf) {
+            .             extra_mf_fields_lookup::iterator e = m_extra_mf_fields.find(mf);
+            .             return e != m_extra_mf_fields.end();
+            .           }
+            .           
+            .           void baseline_cache::print(FILE *fp, unsigned &accesses,
+            .                                      unsigned &misses) const {
+            .             fprintf(fp, "Cache %s:\t", m_name.c_str());
+            .             m_tag_array->print(fp, accesses, misses);
+            .           }
+            .           
+        1,536 ( 0.00%)  void baseline_cache::display_state(FILE *fp) const {
+            .             fprintf(fp, "Cache %s:\n", m_name.c_str());
+          768 ( 0.00%)    m_mshrs.display(fp);
+       80,664 ( 0.00%)  => ???:0x00000000048cf860 (256x)
+            .             fprintf(fp, "\n");
+          768 ( 0.00%)  }
+            .           
+            .           void baseline_cache::inc_aggregated_stats(cache_request_status status,
+            .                                                     cache_request_status cache_status,
+            .                                                     mem_fetch *mf,
+            .                                                     enum cache_gpu_level level) {
+            .             if (level == L1_GPU_CACHE) {
+            .               m_gpu->aggregated_l1_stats.inc_stats(
+            .                   mf->get_streamID(), mf->get_access_type(),
+-- line 1302 ----------------------------------------
+-- line 1352 ----------------------------------------
+            .           
+            .           /// Read miss handler. Check MSHR hit or MSHR available
+            .           void baseline_cache::send_read_request(new_addr_type addr,
+            .                                                  new_addr_type block_addr,
+            .                                                  unsigned cache_index, mem_fetch *mf,
+            .                                                  unsigned time, bool &do_miss, bool &wb,
+            .                                                  evicted_block_info &evicted,
+            .                                                  std::list<cache_event> &events,
+   10,285,560 ( 0.01%)                                         bool read_only, bool wa) {
+            .             new_addr_type mshr_addr = m_config.mshr_addr(mf->get_addr());
+    2,142,825 ( 0.00%)    bool mshr_hit = m_mshrs.probe(mshr_addr);
+    8,849,561 ( 0.01%)  => ???:0x00000000048ca110 (428,565x)
+    1,285,695 ( 0.00%)    bool mshr_avail = !m_mshrs.full(mshr_addr);
+   12,508,994 ( 0.01%)  => ???:0x00000000048cd780 (428,565x)
+    1,714,260 ( 0.00%)    if (mshr_hit && mshr_avail) {
+      660,250 ( 0.00%)      if (read_only)
+      758,690 ( 0.00%)        m_tag_array->access(block_addr, time, cache_index, mf);
+            .               else
+    3,301,250 ( 0.00%)        m_tag_array->access(block_addr, time, cache_index, wb, evicted, mf);
+5,726,961,385 ( 5.31%)  => ???:0x00000000048ceb60 (330,125x)
+            .           
+    1,320,500 ( 0.00%)      m_mshrs.add(mshr_addr, mf);
+  107,858,425 ( 0.10%)  => ???:0x00000000048cf8b0 (330,125x)
+    1,650,625 ( 0.00%)      m_stats.inc_stats(mf->get_access_type(), MSHR_HIT, mf->get_streamID());
+   26,079,875 ( 0.02%)  => ???:0x00000000048c9d60 (330,125x)
+      660,250 ( 0.00%)      do_miss = true;
+            .           
+      590,640 ( 0.00%)    } else if (!mshr_hit && mshr_avail &&
+      196,880 ( 0.00%)               (m_miss_queue.size() < m_config.m_miss_queue_size)) {
+      196,880 ( 0.00%)      if (read_only)
+            .                 m_tag_array->access(block_addr, time, cache_index, mf);
+            .               else
+    1,082,840 ( 0.00%)        m_tag_array->access(block_addr, time, cache_index, wb, evicted, mf);
+1,463,393,870 ( 1.36%)  => ???:0x00000000048ceb60 (98,440x)
+            .           
+      393,760 ( 0.00%)      m_mshrs.add(mshr_addr, mf);
+   54,257,883 ( 0.05%)  => ???:0x00000000048cf8b0 (98,440x)
+      590,640 ( 0.00%)      m_extra_mf_fields[mf] = extra_mf_fields(
+       98,440 ( 0.00%)          mshr_addr, mf->get_addr(), cache_index, mf->get_data_size(), m_config);
+       98,440 ( 0.00%)      mf->set_data_size(m_config.get_atom_sz());
+            .               mf->set_addr(mshr_addr);
+            .               m_miss_queue.push_back(mf);
+      393,760 ( 0.00%)      mf->set_status(m_miss_queue_status, time);
+      591,516 ( 0.00%)  => ???:0x00000000048cc3b0 (98,440x)
+      196,880 ( 0.00%)      if (!wa) events.push_back(cache_event(READ_REQUEST_SENT));
+            .           
+      295,320 ( 0.00%)      do_miss = true;
+            .             } else if (mshr_hit && !mshr_avail)
+            .               m_stats.inc_fail_stats(mf->get_access_type(), MSHR_MERGE_ENRTY_FAIL,
+            .                                      mf->get_streamID());
+            .             else if (!mshr_hit && !mshr_avail)
+            .               m_stats.inc_fail_stats(mf->get_access_type(), MSHR_ENRTY_FAIL,
+            .                                      mf->get_streamID());
+            .             else
+            .               assert(0);
+    4,714,215 ( 0.00%)  }
+            .           
+            .           /// Sends write request to lower level memory (write or writeback)
+            .           void data_cache::send_write_request(mem_fetch *mf, cache_event request,
+            .                                               unsigned time,
+       75,000 ( 0.00%)                                      std::list<cache_event> &events) {
+            .             events.push_back(request);
+            .             m_miss_queue.push_back(mf);
+       30,000 ( 0.00%)    mf->set_status(m_miss_queue_status, time);
+       45,000 ( 0.00%)  => ???:0x00000000048cc3b0 (7,500x)
+       37,500 ( 0.00%)  }
+            .           
+      135,000 ( 0.00%)  void data_cache::update_m_readable(mem_fetch *mf, unsigned cache_index) {
+            .             cache_block_t *block = m_tag_array->get_block(cache_index);
+      213,744 ( 0.00%)    for (unsigned i = 0; i < SECTOR_CHUNCK_SIZE; i++) {
+      120,000 ( 0.00%)      if (mf->get_access_sector_mask().test(i)) {
+            .                 bool all_set = true;
+    1,530,000 ( 0.00%)        for (unsigned k = i * SECTOR_SIZE; k < (i + 1) * SECTOR_SIZE; k++) {
+            .                   // If any bit in the byte mask (within the sector) is not set,
+            .                   // the sector is unreadble
+    2,880,000 ( 0.00%)          if (!block->get_dirty_byte_mask().test(k)) {
+    1,920,000 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::get_dirty_byte_mask() (480,000x)
+            .                     all_set = false;
+            .                     break;
+            .                   }
+            .                 }
+       75,000 ( 0.00%)        if (all_set) block->set_m_readable(true, mf->get_access_sector_mask());
+      689,976 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_m_readable(bool, std::bitset<4ul>) (15,000x)
+            .               }
+            .             }
+      165,000 ( 0.00%)  }
+            .           
+            .           /****** Write-hit functions (Set by config file) ******/
+            .           
+            .           /// Write-back hit: Mark block as modified
+            .           cache_request_status data_cache::wr_hit_wb(new_addr_type addr,
+            .                                                      unsigned cache_index, mem_fetch *mf,
+            .                                                      unsigned time,
+            .                                                      std::list<cache_event> &events,
+       56,250 ( 0.00%)                                             enum cache_request_status status) {
+            .             new_addr_type block_addr = m_config.block_addr(addr);
+       22,500 ( 0.00%)    m_tag_array->access(block_addr, time, cache_index, mf);  // update LRU state
+   15,335,742 ( 0.01%)  => ???:0x00000000048ca3e0 (5,625x)
+            .             cache_block_t *block = m_tag_array->get_block(cache_index);
+       28,125 ( 0.00%)    if (!block->is_modified_line()) {
+       28,125 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (5,625x)
+            .               m_tag_array->inc_dirty();
+            .             }
+       28,125 ( 0.00%)    block->set_status(MODIFIED, mf->get_access_sector_mask());
+      258,741 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_status(cache_block_state, std::bitset<4ul>) (5,625x)
+       22,500 ( 0.00%)    block->set_byte_mask(mf);
+       33,750 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_byte_mask(mem_fetch*) (5,625x)
+       22,500 ( 0.00%)    update_m_readable(mf, cache_index);
+    4,124,520 ( 0.00%)  => ???:0x00000000048d0810 (5,625x)
+            .           
+            .             return HIT;
+       33,750 ( 0.00%)  }
+            .           
+            .           /// Write-through hit: Directly send request to lower level memory
+            .           cache_request_status data_cache::wr_hit_wt(new_addr_type addr,
+            .                                                      unsigned cache_index, mem_fetch *mf,
+            .                                                      unsigned time,
+            .                                                      std::list<cache_event> &events,
+            .                                                      enum cache_request_status status) {
+            .             if (miss_queue_full(0)) {
+-- line 1455 ----------------------------------------
+-- line 1725 ----------------------------------------
+            .                 return MISS;
+            .               }
+            .               return RESERVATION_FAIL;
+            .             }
+            .           }
+            .           
+            .           enum cache_request_status data_cache::wr_miss_wa_lazy_fetch_on_read(
+            .               new_addr_type addr, unsigned cache_index, mem_fetch *mf, unsigned time,
+      140,625 ( 0.00%)      std::list<cache_event> &events, enum cache_request_status status) {
+        9,375 ( 0.00%)    new_addr_type block_addr = m_config.block_addr(addr);
+            .           
+            .             // if the request writes to the whole cache line/sector, then, write and set
+            .             // cache line Modified. and no need to send read request to memory or reserve
+            .             // mshr
+            .           
+       18,750 ( 0.00%)    if (miss_queue_full(0)) {
+            .               m_stats.inc_fail_stats(mf->get_access_type(), MISS_QUEUE_FULL,
+            .                                      mf->get_streamID());
+            .               return RESERVATION_FAIL;  // cannot handle request this cycle
+            .             }
+            .           
+       28,125 ( 0.00%)    if (m_config.m_write_policy == WRITE_THROUGH) {
+      105,000 ( 0.00%)      send_write_request(mf, cache_event(WRITE_REQUEST_SENT), time, events);
+    1,495,213 ( 0.00%)  => ???:0x00000000048ce130 (7,500x)
+            .             }
+            .           
+        9,375 ( 0.00%)    bool wb = false;
+            .             evicted_block_info evicted;
+            .           
+            .             cache_request_status m_status =
+       93,750 ( 0.00%)        m_tag_array->access(block_addr, time, cache_index, wb, evicted, mf);
+  137,831,937 ( 0.13%)  => ???:0x00000000048ceb60 (9,375x)
+       37,500 ( 0.00%)    assert(m_status != HIT);
+            .             cache_block_t *block = m_tag_array->get_block(cache_index);
+       46,875 ( 0.00%)    if (!block->is_modified_line()) {
+       77,180 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::is_modified_line() (9,375x)
+        4,221 ( 0.00%)      m_tag_array->inc_dirty();
+            .             }
+       46,875 ( 0.00%)    block->set_status(MODIFIED, mf->get_access_sector_mask());
+      431,235 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_status(cache_block_state, std::bitset<4ul>) (9,375x)
+       37,500 ( 0.00%)    block->set_byte_mask(mf);
+       56,250 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_byte_mask(mem_fetch*) (9,375x)
+       18,750 ( 0.00%)    if (m_status == HIT_RESERVED) {
+            .               block->set_ignore_on_fill(true, mf->get_access_sector_mask());
+            .               block->set_modified_on_fill(true, mf->get_access_sector_mask());
+            .               block->set_byte_mask_on_fill(true);
+            .             }
+            .           
+       37,500 ( 0.00%)    if (mf->get_access_byte_mask().count() == m_config.get_atom_sz()) {
+       56,250 ( 0.00%)      block->set_m_readable(true, mf->get_access_sector_mask());
+      431,235 ( 0.00%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.h:sector_cache_block::set_m_readable(bool, std::bitset<4ul>) (9,375x)
+            .             } else {
+            .               block->set_m_readable(false, mf->get_access_sector_mask());
+            .               if (m_status == HIT_RESERVED)
+            .                 block->set_readable_on_fill(true, mf->get_access_sector_mask());
+            .             }
+       37,500 ( 0.00%)    update_m_readable(mf, cache_index);
+    6,875,052 ( 0.01%)  => ???:0x00000000048d0810 (9,375x)
+            .           
+       18,750 ( 0.00%)    if (m_status != RESERVATION_FAIL) {
+            .               // If evicted block is modified and not a write-through
+            .               // (already modified lower level)
+       18,750 ( 0.00%)      if (wb && (m_config.m_write_policy != WRITE_THROUGH)) {
+            .                 mem_fetch *wb = m_memfetch_creator->alloc(
+            .                     evicted.m_block_addr, m_wrbk_type, mf->get_access_warp_mask(),
+            .                     evicted.m_byte_mask, evicted.m_sector_mask, evicted.m_modified_size,
+            .                     true, m_gpu->gpu_tot_sim_cycle + m_gpu->gpu_sim_cycle, -1, -1, -1,
+            .                     NULL, mf->get_streamID());
+            .                 // the evicted block may have wrong chip id when advanced L2 hashing  is
+            .                 // used, so set the right chip address from the original mf
+            .                 wb->set_chip(mf->get_tlx_addr().chip);
+            .                 wb->set_partition(mf->get_tlx_addr().sub_partition);
+            .                 send_write_request(wb, cache_event(WRITE_BACK_REQUEST_SENT, evicted),
+            .                                    time, events);
+            .               }
+       18,750 ( 0.00%)      return MISS;
+            .             }
+            .             return RESERVATION_FAIL;
+      103,125 ( 0.00%)  }
+            .           
+            .           /// No write-allocate miss: Simply send write request to lower level memory
+            .           enum cache_request_status data_cache::wr_miss_no_wa(
+            .               new_addr_type addr, unsigned cache_index, mem_fetch *mf, unsigned time,
+            .               std::list<cache_event> &events, enum cache_request_status status) {
+            .             if (miss_queue_full(0)) {
+            .               m_stats.inc_fail_stats(mf->get_access_type(), MISS_QUEUE_FULL,
+            .                                      mf->get_streamID());
+-- line 1804 ----------------------------------------
+-- line 1813 ----------------------------------------
+            .           }
+            .           
+            .           /****** Read hit functions (Set by config file) ******/
+            .           
+            .           /// Baseline read hit: Update LRU status of block.
+            .           // Special case for atomic instructions -> Mark block as modified
+            .           enum cache_request_status data_cache::rd_hit_base(
+            .               new_addr_type addr, unsigned cache_index, mem_fetch *mf, unsigned time,
+    1,301,870 ( 0.00%)      std::list<cache_event> &events, enum cache_request_status status) {
+            .             new_addr_type block_addr = m_config.block_addr(addr);
+      520,748 ( 0.00%)    m_tag_array->access(block_addr, time, cache_index, mf);
+1,405,585,263 ( 1.30%)  => ???:0x00000000048ca3e0 (130,187x)
+            .             // Atomics treated as global read/write requests - Perform read, mark line as
+            .             // MODIFIED
+      520,748 ( 0.00%)    if (mf->isatomic()) {
+    1,041,496 ( 0.00%)  => ???:0x00000000048d0510 (130,187x)
+            .               assert(mf->get_access_type() == GLOBAL_ACC_R);
+            .               cache_block_t *block = m_tag_array->get_block(cache_index);
+            .               if (!block->is_modified_line()) {
+            .                 m_tag_array->inc_dirty();
+            .               }
+            .               block->set_status(MODIFIED,
+            .                                 mf->get_access_sector_mask());  // mark line as
+            .               block->set_byte_mask(mf);
+            .             }
+            .             return HIT;
+      781,122 ( 0.00%)  }
+            .           
+            .           /****** Read miss functions (Set by config file) ******/
+            .           
+            .           /// Baseline read miss: Send read request to lower level memory,
+            .           // perform write-back as necessary
+            .           enum cache_request_status data_cache::rd_miss_base(
+            .               new_addr_type addr, unsigned cache_index, mem_fetch *mf, unsigned time,
+    6,169,137 ( 0.01%)      std::list<cache_event> &events, enum cache_request_status status) {
+      949,098 ( 0.00%)    if (miss_queue_full(1)) {
+            .               // cannot handle request this cycle
+            .               // (might need to generate two requests)
+      229,920 ( 0.00%)      m_stats.inc_fail_stats(mf->get_access_type(), MISS_QUEUE_FULL,
+    4,175,086 ( 0.00%)  => ???:0x00000000048cb040 (45,984x)
+            .                                      mf->get_streamID());
+       91,968 ( 0.00%)      return RESERVATION_FAIL;
+            .             }
+            .           
+            .             new_addr_type block_addr = m_config.block_addr(addr);
+      428,565 ( 0.00%)    bool do_miss = false;
+      428,565 ( 0.00%)    bool wb = false;
+            .             evicted_block_info evicted;
+    5,571,345 ( 0.01%)    send_read_request(addr, block_addr, cache_index, mf, time, do_miss, wb,
+7,494,032,790 ( 6.95%)  => ???:0x00000000048cf010 (428,565x)
+            .                               evicted, events, false, false);
+            .           
+    1,285,695 ( 0.00%)    if (do_miss) {
+            .               // If evicted block is modified and not a write-through
+            .               // (already modified lower level)
+      857,130 ( 0.00%)      if (wb && (m_config.m_write_policy != WRITE_THROUGH)) {
+            .                 mem_fetch *wb = m_memfetch_creator->alloc(
+            .                     evicted.m_block_addr, m_wrbk_type, mf->get_access_warp_mask(),
+            .                     evicted.m_byte_mask, evicted.m_sector_mask, evicted.m_modified_size,
+            .                     true, m_gpu->gpu_tot_sim_cycle + m_gpu->gpu_sim_cycle, -1, -1, -1,
+            .                     NULL, mf->get_streamID());
+            .                 // the evicted block may have wrong chip id when advanced L2 hashing  is
+            .                 // used, so set the right chip address from the original mf
+            .                 wb->set_chip(mf->get_tlx_addr().chip);
+            .                 wb->set_partition(mf->get_tlx_addr().sub_partition);
+            .                 send_write_request(wb, WRITE_BACK_REQUEST_SENT, time, events);
+            .               }
+      857,130 ( 0.00%)      return MISS;
+            .             }
+            .             return RESERVATION_FAIL;
+    4,745,490 ( 0.00%)  }
+            .           
+            .           /// Access cache for read_only_cache: returns RESERVATION_FAIL if
+            .           // request could not be accepted (for any reason)
+            .           enum cache_request_status read_only_cache::access(
+            .               new_addr_type addr, mem_fetch *mf, unsigned time,
+            .               std::list<cache_event> &events) {
+            .             assert(mf->get_data_size() <= m_config.get_atom_sz());
+            .             assert(m_config.m_write_policy == READ_ONLY);
+-- line 1887 ----------------------------------------
+-- line 1924 ----------------------------------------
+            .           }
+            .           
+            .           //! A general function that takes the result of a tag_array probe
+            .           //  and performs the correspding functions based on the cache configuration
+            .           //  The access fucntion calls this function
+            .           enum cache_request_status data_cache::process_tag_probe(
+            .               bool wr, enum cache_request_status probe_status, new_addr_type addr,
+            .               unsigned cache_index, mem_fetch *mf, unsigned time,
+    7,436,832 ( 0.01%)      std::list<cache_event> &events) {
+            .             // Each function pointer ( m_[rd/wr]_[hit/miss] ) is set in the
+            .             // data_cache constructor to reflect the corresponding cache configuration
+            .             // options. Function pointers were used to avoid many long conditional
+            .             // branches resulting from many cache configuration options.
+            .             cache_request_status access_status = probe_status;
+    1,239,472 ( 0.00%)    if (wr) {  // Write
+       30,000 ( 0.00%)      if (probe_status == HIT) {
+            .                 access_status =
+       28,125 ( 0.00%)            (this->*m_wr_hit)(addr, cache_index, mf, time, events, probe_status);
+       18,750 ( 0.00%)      } else if ((probe_status != RESERVATION_FAIL) ||
+            .                          (probe_status == RESERVATION_FAIL &&
+            .                           m_config.m_write_alloc_policy == NO_WRITE_ALLOCATE)) {
+            .                 access_status =
+       46,875 ( 0.00%)            (this->*m_wr_miss)(addr, cache_index, mf, time, events, probe_status);
+            .               } else {
+            .                 // the only reason for reservation fail here is LINE_ALLOC_FAIL (i.e all
+            .                 // lines are reserved)
+            .                 m_stats.inc_fail_stats(mf->get_access_type(), LINE_ALLOC_FAIL,
+            .                                        mf->get_streamID());
+            .               }
+            .             } else {  // Read
+    1,209,472 ( 0.00%)      if (probe_status == HIT) {
+            .                 access_status =
+    2,144,867 ( 0.00%)            (this->*m_rd_hit)(addr, cache_index, mf, time, events, probe_status);
+1,410,402,182 ( 1.31%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc:data_cache::rd_hit_base(unsigned long long, unsigned int, mem_fetch*, unsigned int, std::__cxx11::list<cache_event, std::allocator<cache_event> >&, cache_request_status) (130,187x)
+   20,045,253 ( 0.02%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc:data_cache::wr_hit_wb(unsigned long long, unsigned int, mem_fetch*, unsigned int, std::__cxx11::list<cache_event, std::allocator<cache_event> >&, cache_request_status) (5,625x)
+      949,098 ( 0.00%)      } else if (probe_status != RESERVATION_FAIL) {
+            .                 access_status =
+    8,179,833 ( 0.01%)            (this->*m_rd_miss)(addr, cache_index, mf, time, events, probe_status);
+7,527,291,460 ( 6.99%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc:data_cache::rd_miss_base(unsigned long long, unsigned int, mem_fetch*, unsigned int, std::__cxx11::list<cache_event, std::allocator<cache_event> >&, cache_request_status) (474,549x)
+  148,802,640 ( 0.14%)  => /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc:data_cache::wr_miss_wa_lazy_fetch_on_read(unsigned long long, unsigned int, mem_fetch*, unsigned int, std::__cxx11::list<cache_event, std::allocator<cache_event> >&, cache_request_status) (9,375x)
+            .               } else {
+            .                 // the only reason for reservation fail here is LINE_ALLOC_FAIL (i.e all
+            .                 // lines are reserved)
+            .                 m_stats.inc_fail_stats(mf->get_access_type(), LINE_ALLOC_FAIL,
+            .                                        mf->get_streamID());
+            .               }
+            .             }
+            .           
+    3,098,680 ( 0.00%)    m_bandwidth_management.use_data_port(mf, access_status, events);
+   24,359,580 ( 0.02%)  => ???:0x00000000048cac50 (619,736x)
+            .             return access_status;
+    4,338,152 ( 0.00%)  }
+            .           
+            .           // Both the L1 and L2 currently use the same access function.
+            .           // Differentiation between the two caches is done through configuration
+            .           // of caching policies.
+            .           // Both the L1 and L2 override this function to provide a means of
+            .           // performing actions specific to each cache when such actions are implemnted.
+            .           enum cache_request_status data_cache::access(new_addr_type addr, mem_fetch *mf,
+            .                                                        unsigned time,
+    7,436,832 ( 0.01%)                                               std::list<cache_event> &events) {
+    1,859,208 ( 0.00%)    assert(mf->get_data_size() <= m_config.get_atom_sz());
+            .             bool wr = mf->get_is_write();
+            .             new_addr_type block_addr = m_config.block_addr(addr);
+      619,736 ( 0.00%)    unsigned cache_index = (unsigned)-1;
+            .             enum cache_request_status probe_status =
+    8,056,568 ( 0.01%)        m_tag_array->probe(block_addr, cache_index, mf, mf->is_write(), true);
+9,492,402,431 ( 8.81%)  => ???:0x00000000048cb400 (619,736x)
+            .             enum cache_request_status access_status =
+    6,197,360 ( 0.01%)        process_tag_probe(wr, probe_status, addr, cache_index, mf, time, events);
+9,160,861,959 ( 8.50%)  => ???:0x00000000048cd8a0 (619,736x)
+    3,098,680 ( 0.00%)    m_stats.inc_stats(mf->get_access_type(),
+   50,065,714 ( 0.05%)  => ???:0x00000000048c9d60 (619,736x)
+    4,338,152 ( 0.00%)                      m_stats.select_stats_status(probe_status, access_status),
+    5,809,801 ( 0.01%)  => ???:0x00000000048c8970 (619,736x)
+            .                               mf->get_streamID());
+    2,478,944 ( 0.00%)    m_stats.inc_stats_pw(mf->get_access_type(),
+   49,954,768 ( 0.05%)  => ???:0x00000000048ca790 (619,736x)
+    3,098,680 ( 0.00%)                         m_stats.select_stats_status(probe_status, access_status),
+    5,808,873 ( 0.01%)  => ???:0x00000000048c8970 (619,736x)
+            .                                  mf->get_streamID());
+            .             return access_status;
+    7,436,832 ( 0.01%)  }
+            .           
+            .           /// This is meant to model the first level data cache in Fermi.
+            .           /// It is write-evict (global) or write-back (local) at the
+            .           /// granularity of individual blocks (Set by GPGPU-Sim configuration file)
+            .           /// (the policy used in fermi according to the CUDA manual)
+            .           enum cache_request_status l1_cache::access(new_addr_type addr, mem_fetch *mf,
+            .                                                      unsigned time,
+      533,484 ( 0.00%)                                             std::list<cache_event> &events) {
+      533,484 ( 0.00%)    return data_cache::access(addr, mf, time, events);
+18,287,230,487 (16.97%)  => ???:0x00000000048cda40 (533,484x)
+            .           }
+            .           
+            .           // The l2 cache access function calls the base data_cache access
+            .           // implementation.  When the L2 needs to diverge from L1, L2 specific
+            .           // changes should be made here.
+            .           enum cache_request_status l2_cache::access(new_addr_type addr, mem_fetch *mf,
+            .                                                      unsigned time,
+       86,252 ( 0.00%)                                             std::list<cache_event> &events) {
+       86,252 ( 0.00%)    return data_cache::access(addr, mf, time, events);
+  529,112,155 ( 0.49%)  => ???:0x00000000048cda40 (86,252x)
+            .           }
+            .           
+            .           /// Access function for tex_cache
+            .           /// return values: RESERVATION_FAIL if request could not be accepted
+            .           /// otherwise returns HIT_RESERVED or MISS; NOTE: *never* returns HIT
+            .           /// since unlike a normal CPU cache, a "HIT" in texture cache does not
+            .           /// mean the data is ready (still need to get through fragment fifo)
+            .           enum cache_request_status tex_cache::access(new_addr_type addr, mem_fetch *mf,
+-- line 2021 ----------------------------------------
+-- line 2055 ----------------------------------------
+            .                               m_stats.select_stats_status(status, cache_status),
+            .                               mf->get_streamID());
+            .             m_stats.inc_stats_pw(mf->get_access_type(),
+            .                                  m_stats.select_stats_status(status, cache_status),
+            .                                  mf->get_streamID());
+            .             return cache_status;
+            .           }
+            .           
+    3,810,890 ( 0.00%)  void tex_cache::cycle() {
+            .             // send next request to lower level of memory
+            .             // TODO: Use different full() for sst_mem_interface?
+    2,286,534 ( 0.00%)    if (!m_request_fifo.empty()) {
+            .               mem_fetch *mf = m_request_fifo.peek();
+            .               if (!m_memport->full(mf->get_ctrl_size(), false)) {
+            .                 m_request_fifo.pop();
+            .                 m_memport->push(mf);
+            .               }
+            .             }
+            .             // read ready lines from cache
+    1,524,356 ( 0.00%)    if (!m_fragment_fifo.empty() && !m_result_fifo.full()) {
+            .               const fragment_entry &e = m_fragment_fifo.peek();
+            .               if (e.m_miss) {
+            .                 // check head of reorder buffer to see if data is back from memory
+            .                 unsigned rob_index = m_rob.next_pop_index();
+            .                 const rob_entry &r = m_rob.peek(rob_index);
+            .                 assert(r.m_request == e.m_request);
+            .                 // assert( r.m_block_addr == m_config.block_addr(e.m_request->get_addr())
+            .                 // );
+-- line 2082 ----------------------------------------
+-- line 2092 ----------------------------------------
+            .                 // hit:
+            .                 assert(m_cache[e.m_cache_index].m_valid);
+            .                 assert(m_cache[e.m_cache_index].m_block_addr ==
+            .                        m_config.block_addr(e.m_request->get_addr()));
+            .                 m_result_fifo.push(e.m_request);
+            .                 m_fragment_fifo.pop();
+            .               }
+            .             }
+    3,048,712 ( 0.00%)  }
+            .           
+            .           /// Place returning cache block into reorder buffer
+            .           void tex_cache::fill(mem_fetch *mf, unsigned time) {
+            .             if (m_config.m_mshr_type == SECTOR_TEX_FIFO) {
+            .               assert(mf->get_original_mf());
+            .               extra_mf_fields_lookup::iterator e =
+            .                   m_extra_mf_fields.find(mf->get_original_mf());
+            .               assert(e != m_extra_mf_fields.end());
+-- line 2108 ----------------------------------------
+
+--------------------------------------------------------------------------------
+Ir                      
+--------------------------------------------------------------------------------
+10,234,800,599 ( 9.50%)  events annotated
+

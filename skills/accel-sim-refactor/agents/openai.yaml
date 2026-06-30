@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accel-Sim Refactor"
+  short_description: "Behavior-preserving Accel-Sim and shader.cc refactor guidance"
+  default_prompt: "Use $accel-sim-refactor to plan and validate a behavior-preserving focused refactor of gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc."

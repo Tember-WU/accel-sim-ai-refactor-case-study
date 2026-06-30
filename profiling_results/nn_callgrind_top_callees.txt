@@ -1,0 +1,125 @@
+program_total_ir=107753790883
+
+Top callees by summed call-edge Ir:
+   107750509039  100.00%  (1414)  [(229)]
+   107750509027  100.00%  __libc_start_main@@GLIBC_2.34  [./csu/../csu/libc-start.c]
+   107750045362  100.00%  (below main)  [./csu/../sysdeps/nptl/libc_start_call_main.h]
+   107749908685  100.00%  (1548)  [(252)]
+   107368261515   99.64%  accel_sim_framework::simulation_loop()  [/accel-sim/accel-sim-framework/gpu-simulator/accel-sim.cc]
+   106946775108   99.25%  accel_sim_framework::simulate()  [???]
+   106177333312   98.54%  (5584)  [???]
+   106177227384   98.54%  gpgpu_sim::cycle()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-sim.cc]
+    81589414668   75.72%  (5814)  [???]
+    81584688912   75.71%  simt_core_cluster::core_cycle()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    81513813972   75.65%  (5820)  [???]
+    81509088264   75.64%  shader_core_ctx::cycle()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    32807375405   30.45%  (6264)  [???]
+    32805850325   30.45%  shader_core_ctx::execute()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    28214741352   26.18%  (6324)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.h]
+    20884491424   19.38%  (6388)  [???]
+    20882966292   19.38%  shader_core_ctx::read_operands()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    20560290921   19.08%  (6344)  [???]
+    20558765785   19.08%  ldst_unit::L1_latency_queue_cycle()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    18816342642   17.46%  (7150)  [???]
+    18815102162   17.46%  data_cache::access(unsigned long long, mem_fetch*, unsigned int, std::__cxx11::list<cache_event, std::allocator<cache_event> >&)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc]
+    18415991457   17.09%  (5254)  [???]
+    18413419873   17.09%  tag_array::probe(unsigned long long, unsigned int&, std::bitset<4ul>, bool, bool, mem_fetch*) const  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc]
+    18288297455   16.97%  l1_cache::access(unsigned long long, mem_fetch*, unsigned int, std::__cxx11::list<cache_event, std::allocator<cache_event> >&)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc]
+    18169393450   16.86%  (7158)  [???]
+    18167005706   16.86%  tag_array::probe(unsigned long long, unsigned int&, mem_fetch*, bool, bool) const  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc]
+    17097727545   15.87%  (5846)  [???]
+    17097666299   15.87%  gpgpu_sim::issue_block2core()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-sim.cc]
+    17060718572   15.83%  (5852)  [???]
+    17055877616   15.83%  simt_core_cluster::issue_block2core()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    13465978650   12.50%  (6512)  [???]
+    13459880514   12.49%  shader_core_ctx::fetch()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    11275491258   10.46%  (6446)  [???]
+    11273966190   10.46%  shader_core_ctx::issue()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+    11213754128   10.41%  (6452)  [???]
+    11207655988   10.40%  scheduler_unit::cycle()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+     9161662251    8.50%  (6412)  [???]
+     9160861959    8.50%  (7164)  [???]
+     9159621271    8.50%  data_cache::process_tag_probe(bool, cache_request_status, unsigned long long, unsigned int, mem_fetch*, unsigned int, std::__cxx11::list<cache_event, std::allocator<cache_event> >&)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc]
+     9158612771    8.50%  opndcoll_rfu_t::allocate_reads()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+     9006995834    8.36%  (5864)  [???]
+     9003678666    8.36%  gpgpu_sim::select_kernel()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-sim.cc]
+     8745576325    8.12%  (7196)  [???]
+     8744427897    8.12%  tag_array::access(unsigned long long, unsigned int, unsigned int&, bool&, evicted_block_info&, mem_fetch*)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc]
+     8688639927    8.06%  (6418)  [???]
+     8685590323    8.06%  opndcoll_rfu_t::arbiter_t::allocate_reads[abi:cxx11]()  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+     7984358697    7.41%  (6434)  [???]
+     7959968245    7.39%  opndcoll_rfu_t::allocate_cu(unsigned int)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc]
+     7767893800    7.21%  (6032)  [???]
+     7767885376    7.21%  shader_core_ctx::issue_block2core(kernel_info_t&)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-sim.cc]
+     7755961066    7.20%  (6078)  [/accel-sim/accel-sim-framework/gpu-simulator/trace-driven/trace_driven.cc]
+     7753014210    7.20%  (6102)  [???]
+     7737550913    7.18%  trace_kernel_info_t::get_next_threadblock_traces(std::vector<std::vector<inst_trace_t, std::allocator<inst_trace_t> >*, std::allocator<std::vector<inst_trace_t, std::allocator<inst_trace_t> >*> >)  [???]
+     7735958240    7.18%  (6134)  [(453)]
+     7527291460    6.99%  (7170)  [???]
+     7494032790    6.95%  (7174)  [???]
+     7493174360    6.95%  baseline_cache::send_read_request(unsigned long long, unsigned long long, unsigned int, mem_fetch*, unsigned int, bool&, bool&, evicted_block_info&, std::__cxx11::list<cache_event, std::allocator<cache_event> >&, bool, bool)  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc]
+     6030302439    5.60%  inst_trace_t::parse_from_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, unsigned int, unsigned int)  [???]
+     5439417644    5.05%  (6614)  [???]
+     5425630878    5.04%  Scoreboard::checkCollision(unsigned int, inst_t const*) const  [/accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/scoreboard.cc]
+
+Top callee files by summed call-edge Ir:
+   807601148283  749.49%  ???
+   348884446677  323.78%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.cc
+   147882391754  137.24%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-sim.cc
+   107750509342  100.00%  (229)
+   107750509027  100.00%  ./csu/../csu/libc-start.c
+   107750045362  100.00%  ./csu/../sysdeps/nptl/libc_start_call_main.h
+   107749908685  100.00%  (252)
+   107749906385  100.00%  /accel-sim/accel-sim-framework/gpu-simulator/accel-sim.cc
+   103171784029   95.75%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-cache.cc
+    31209055648   28.96%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/shader.h
+    22079858124   20.49%  (187)
+    12737989701   11.82%  /accel-sim/accel-sim-framework/gpu-simulator/trace-driven/trace_driven.cc
+     8858869852    8.22%  (453)
+     8795136122    8.16%  ./malloc/./malloc/malloc.c
+     8744985835    8.12%  (368)
+     6978217875    6.48%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/scoreboard.cc
+     5924940948    5.50%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/l2cache.cc
+     5543148427    5.14%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/mem_fetch.cc
+     5424963633    5.03%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/dram.cc
+     4042402820    3.75%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/local_interconnect.cc
+     3099745418    2.88%  /usr/include/c++/13/bits/stl_tree.h
+     3066590314    2.85%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/addrdec.cc
+     2796230106    2.60%  (209)
+     1562348725    1.45%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/icnt_wrapper.cc
+     1486415718    1.38%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/abstract_hardware_model.cc
+     1277302052    1.19%  ./stdio-common/./stdio-common/isoc23_sscanf.c
+     1241892549    1.15%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/dram_sched.cc
+     1001069533    0.93%  ./stdio-common/./stdio-common/vfscanf-internal.c
+      559544192    0.52%  /usr/include/c++/13/bits/vector.tcc
+      380708164    0.35%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/libcuda/gpgpu_context.h
+      352575402    0.33%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/hashing.cc
+      337313017    0.31%  ./misc/../sysdeps/unix/syscall-template.S
+      312327240    0.29%  ./string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S
+      256179952    0.24%  ./libio/./libio/genops.c
+      182872528    0.17%  ./stdlib/../stdlib/strtol.c
+      175367827    0.16%  ./stdlib/../stdlib/strtol_l.c
+      149314889    0.14%  (329)
+      141242074    0.13%  /usr/include/c++/13/bits/hashtable_policy.h
+      137643912    0.13%  ./libio/./libio/iogetdelim.c
+      125730913    0.12%  ./io/../sysdeps/unix/sysv/linux/fcntl_nocancel.c
+      114910010    0.11%  (233)
+       90515114    0.08%  (442)
+       85109768    0.08%  ./nptl/./nptl/libc-cleanup.c
+       73804534    0.07%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/traffic_breakdown.cc
+       51306804    0.05%  ./string/../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S
+       47278551    0.04%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/statwrapper.cc
+       46069960    0.04%  ./string/../sysdeps/x86_64/multiarch/memchr-avx2.S
+       42914805    0.04%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/intersim2/stats.cpp
+       41940494    0.04%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/mem_latency_stat.cc
+       29520796    0.03%  ./stdio-common/./stdio-common/vfprintf-internal.c
+       27771917    0.03%  ./stdio-common/./stdio-common/printf_buffer_to_file.c
+       26092765    0.02%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/ptx-stats.cc
+       23492419    0.02%  ./string/../sysdeps/x86_64/multiarch/strlen-avx2.S
+       20611861    0.02%  ./debug/./debug/printf_chk.c
+       19325381    0.02%  ./string/../sysdeps/x86_64/multiarch/memcmp-avx2-movbe.S
+        9976675    0.01%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/stat-tool.cc
+        9839820    0.01%  ./debug/./debug/fprintf_chk.c
+        8354460    0.01%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-misc.cc
+        7174762    0.01%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/option_parser.cc
+        7000750    0.01%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/ptx_ir.cc

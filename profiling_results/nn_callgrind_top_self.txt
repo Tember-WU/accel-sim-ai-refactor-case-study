@@ -1,0 +1,105 @@
+program_total_ir=107753790883
+
+Top functions by self Ir:
+    84945183302   78.83%    []
+     3493680171    3.24%  sector_cache_block::is_invalid_line()  []
+     2541287614    2.36%  sector_cache_block::is_reserved_line()  []
+     2506231778    2.33%  sector_cache_block::is_modified_line()  []
+     1436942867    1.33%  std::istreambuf_iterator<char, std::char_traits<char> > std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > >::_M_extract_int<unsigned int>(std::istreambuf_iterator<char, std::char_traits<char> >, std::istreambuf_iterator<char, std::char_traits<char> >, std::ios_base&, std::_Ios_Iostate&, unsigned int&) const  [???]
+      694450064    0.64%  operator new(unsigned long)  [???]
+      665526677    0.62%  std::istream::sentry::sentry(std::istream&, bool)  [???]
+      663726491    0.62%  0x00000000048ca030  []
+      628741233    0.58%    [???]
+      476884764    0.44%  std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)  [???]
+      467805862    0.43%  std::basic_istream<char, std::char_traits<char> >& std::operator>><char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)  [???]
+      440103922    0.41%  malloc_consolidate  []
+      437636685    0.41%  0x00000000048cb6e0  []
+      434110741    0.40%  0x00000000048cb380  []
+      368716794    0.34%  trace_shader_core_ctx::func_exec_inst(warp_inst_t&)  []
+      309743039    0.29%  0x00000000048c9c60  []
+      304367468    0.28%  std::istream& std::istream::_M_extract<unsigned int>(unsigned int&)  [???]
+      275607313    0.26%  std::_Rb_tree_increment(std::_Rb_tree_node_base const*)  [???]
+      263673474    0.24%  ldst_unit::cycle()  []
+      255789919    0.24%  0x00000000048d03b0  []
+      228906142    0.21%    [/accel-sim/accel-sim-framework/gpu-simulator/trace-parser/trace_parser.cc]
+      205932188    0.19%  std::locale::locale()  [???]
+      192951650    0.18%  0x00000000001164e0  [???]
+      189154809    0.18%  0x00000000048cb950  []
+      182922720    0.17%  specialized_unit::active_lanes_in_pipeline()  []
+      171013696    0.16%  std::basic_ios<char, std::char_traits<char> >::_M_cache_locale(std::locale const&)  [???]
+      164779908    0.15%  std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char)  [???]
+      159095948    0.15%  trace_parser::get_next_threadblock_traces(std::vector<std::vector<inst_trace_t, std::allocator<inst_trace_t> >*, std::allocator<std::vector<inst_trace_t, std::allocator<inst_trace_t> >*> >, unsigned int, unsigned int, PipeReader&)  [/accel-sim/accel-sim-framework/gpu-simulator/trace-parser/trace_parser.cc]
+      153388764    0.14%  std::locale::~locale()  [???]
+      152255400    0.14%  std::locale::id::_M_id() const  [???]
+      151513620    0.14%  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)  [???]
+      149637096    0.14%  std::ios_base::_M_init()  [???]
+      133597672    0.12%  inst_trace_t::get_opcode_tokens[abi:cxx11]() const  [/accel-sim/accel-sim-framework/gpu-simulator/trace-parser/trace_parser.cc]
+      128260272    0.12%  std::basic_ios<char, std::char_traits<char> >::init(std::basic_streambuf<char, std::char_traits<char> >*)  [???]
+      123246153    0.11%  0x00000000048cc060  []
+      122916186    0.11%  std::locale::operator=(std::locale const&)  [???]
+      121003119    0.11%  std::__detail::_List_node_base::_M_hook(std::__detail::_List_node_base*)  [???]
+      120491220    0.11%  std::ios_base::ios_base()  [???]
+      104432840    0.10%  _int_free_merge_chunk  []
+      101886121    0.09%  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long)  [???]
+       92993401    0.09%  0x00000000048cb8a0  []
+       92677525    0.09%  0x00000000048c96e0  []
+       89694117    0.08%  std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)  [???]
+       83685208    0.08%  operator delete(void*)  [???]
+       78863973    0.07%  0x00000000048cc9a0  []
+       75807095    0.07%  0x00000000048cc6a0  []
+       74884453    0.07%  0x00000000000e98b0  [???]
+       67064846    0.06%  std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::_M_sync(char*, unsigned long, unsigned long)  [???]
+       60974240    0.06%  tensor_core::active_lanes_in_pipeline()  []
+       60974240    0.06%  sp_unit::active_lanes_in_pipeline()  []
+
+Top files by self Ir:
+    99494507909   92.34%  
+     7599622865    7.05%  ???
+      554503322    0.51%  /accel-sim/accel-sim-framework/gpu-simulator/trace-parser/trace_parser.cc
+       82122950    0.08%  ./libio/./libio/strops.c
+       13145704    0.01%  /accel-sim/accel-sim-framework/gpu-simulator/trace-driven/trace_driven.h
+        4361280    0.00%  ./math/../sysdeps/x86_64/fpu/s_fmax.S
+        3936318    0.00%  ./stdio-common/./stdio-common/printf_fp.c
+         925006    0.00%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/l2cache.h
+         247378    0.00%  ./misc/./misc/sbrk.c
+         105472    0.00%  ./malloc/./malloc/morecore.c
+          61436    0.00%  ./elf/./elf/dl-runtime.c
+          44924    0.00%  ./stdlib/./stdlib/mul.c
+          31576    0.00%  ./io/../sysdeps/unix/sysv/linux/write.c
+          30960    0.00%  /usr/include/c++/13/bits/basic_string.h
+          30160    0.00%  ./io/../sysdeps/unix/sysv/linux/fstatat64.c
+          25774    0.00%  ./elf/./elf/dl-version.c
+          22700    0.00%  /accel-sim/accel-sim-framework/gpu-simulator/./trace-driven/trace_driven.h
+          16161    0.00%  ./misc/../sysdeps/unix/sysv/linux/setvmaname.c
+           8394    0.00%  /usr/include/c++/13/bits/unordered_map.h
+           6426    0.00%  ./stdio-common/./stdio-common/Xprintf_buffer_flush.c
+           6103    0.00%  ./elf/../sysdeps/x86/dl-cacheinfo.h
+           5293    0.00%  ./elf/./elf/dl-minimal.c
+           3726    0.00%  ./elf/./elf/dl-deps.c
+           1952    0.00%  ./elf/./elf/dl-object.c
+           1743    0.00%  ./stdlib/./stdlib/strtod_l.c
+           1088    0.00%  ./string/../sysdeps/x86_64/multiarch/../multiarch/memset-vec-unaligned-erms.S
+           1036    0.00%  ./nptl/./nptl/pthread_rwlock_rdlock.c
+            968    0.00%  ./posix/../sysdeps/unix/sysv/linux/spawni.c
+            944    0.00%  /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/shader.h
+            900    0.00%  ./elf/./elf/dl-init.c
+            865    0.00%  ./elf/../elf/dl-tls.c
+            853    0.00%  ./stdlib/./stdlib/exit.c
+            830    0.00%  ./misc/../sysdeps/unix/sysv/linux/mmap64.c
+            710    0.00%  ./time/./time/tzfile.c
+            534    0.00%  ./elf/../sysdeps/unix/sysv/linux/dl-sysdep.c
+            520    0.00%  ./libio/./libio/filedoalloc.c
+            515    0.00%  ./string/./string/strtok_r.c
+            502    0.00%  ./setjmp/../sysdeps/x86_64/setjmp.S
+            466    0.00%  ./time/./time/offtime.c
+            416    0.00%  ./posix/../sysdeps/unix/sysv/linux/x86/sysconf.c
+            351    0.00%  ./elf/./elf/dl-fini.c
+            324    0.00%  ./elf/./elf/dl-call_fini.c
+            266    0.00%  ./elf/./elf/dl-hwcaps.c
+            254    0.00%  ./string/../string/strcspn.c
+            253    0.00%  ./misc/./misc/tsearch.c
+            252    0.00%  ./string/../string/strstr.c
+            243    0.00%  ./elf/./elf/dl-setup_hash.c
+            224    0.00%  ./io/../sysdeps/unix/sysv/linux/open64.c
+            209    0.00%  ./string/./string/strdup.c
+            162    0.00%  /usr/include/c++/13/bits/stl_stack.h

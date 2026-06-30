@@ -1,0 +1,3 @@
+exit_status=0
+elapsed_sec=23.094328
+samples_attempted=151

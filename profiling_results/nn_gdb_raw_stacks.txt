@@ -1,0 +1,148 @@
+===== SAMPLE 1 2026-06-15T01:55:13Z =====
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+(gdb) 
+Thread 1 (Thread 0x7bf6f3c33b80 (LWP 17261) "accel-sim.out"):
+Selected thread is running.
+(gdb) ===== SAMPLE 2 2026-06-15T01:55:13Z =====
+
+Program received signal SIGABRT, Aborted.
+__pthread_kill_implementation (no_tid=0, signo=6, threadid=<optimized out>)
+    at ./nptl/pthread_kill.c:44
+warning: 44	./nptl/pthread_kill.c: No such file or directory
+(gdb) 
+Thread 1 (Thread 0x7bf6f3c33b80 (LWP 17261) "accel-sim.out"):
+#0  __pthread_kill_implementation (no_tid=0, signo=6, threadid=<optimized out>) at ./nptl/pthread_kill.c:44
+#1  __pthread_kill_internal (signo=6, threadid=<optimized out>) at ./nptl/pthread_kill.c:78
+#2  __GI___pthread_kill (threadid=<optimized out>, signo=signo@entry=6) at ./nptl/pthread_kill.c:89
+#3  0x00007bf6f3d8127e in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+#4  0x00007bf6f3d648ff in __GI_abort () at ./stdlib/abort.c:79
+#5  0x00005f18c4006171 in cache_config::exit_parse_error (this=0x5f18da0e04b8) at /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:854
+#6  0x00005f18c400a9cd in cache_config::init (this=this@entry=0x5f18da0e04b8, config=0x7bf6f4567956 "8:128:5,L:R:m:N,F:128:4,128:2", status=status@entry=FuncCachePreferNone) at /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:768
+#7  0x00005f18c400c26e in shader_core_config::init (this=this@entry=0x5f18da0e0348) at /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/shader.h:1565
+#8  0x00005f18c400cea8 in gpgpu_sim_config::init (this=0x5f18da0e0250) at /accel-sim/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/gpu-sim.h:423
+#9  0x00005f18c4008bd7 in accel_sim_framework::gpgpu_trace_sim_init_perf_model (this=this@entry=0x7fffde1b67f0, argc=argc@entry=1, argv=argv@entry=0x7fffde1b6a98, m_gpgpu_context=m_gpgpu_context@entry=0x5f18da0dbf00, m_config=m_config@entry=0x7fffde1b67f8) at accel-sim.cc:218
+#10 0x00005f18c40093cd in accel_sim_framework::accel_sim_framework (this=this@entry=0x7fffde1b67f0, argc=1, argv=0x7fffde1b6a98) at accel-sim.cc:29
+#11 0x00005f18c3ff7760 in main (argc=<optimized out>, argv=<optimized out>) at main.cc:29
+(gdb) ===== SAMPLE 3 2026-06-15T01:55:14Z =====
+
+Program terminated with signal SIGABRT, Aborted.
+The program no longer exists.
+(gdb) (gdb) ===== SAMPLE 4 2026-06-15T01:55:14Z =====
+(gdb) (gdb) ===== SAMPLE 5 2026-06-15T01:55:14Z =====
+(gdb) (gdb) ===== SAMPLE 6 2026-06-15T01:55:14Z =====
+(gdb) (gdb) ===== SAMPLE 7 2026-06-15T01:55:14Z =====
+(gdb) (gdb) ===== SAMPLE 8 2026-06-15T01:55:15Z =====
+(gdb) (gdb) ===== SAMPLE 9 2026-06-15T01:55:15Z =====
+(gdb) (gdb) ===== SAMPLE 10 2026-06-15T01:55:15Z =====
+(gdb) (gdb) ===== SAMPLE 11 2026-06-15T01:55:15Z =====
+(gdb) (gdb) ===== SAMPLE 12 2026-06-15T01:55:15Z =====
+(gdb) (gdb) ===== SAMPLE 13 2026-06-15T01:55:16Z =====
+(gdb) (gdb) ===== SAMPLE 14 2026-06-15T01:55:16Z =====
+(gdb) (gdb) ===== SAMPLE 15 2026-06-15T01:55:16Z =====
+(gdb) (gdb) ===== SAMPLE 16 2026-06-15T01:55:16Z =====
+(gdb) (gdb) ===== SAMPLE 17 2026-06-15T01:55:16Z =====
+(gdb) (gdb) ===== SAMPLE 18 2026-06-15T01:55:17Z =====
+(gdb) (gdb) ===== SAMPLE 19 2026-06-15T01:55:17Z =====
+(gdb) (gdb) ===== SAMPLE 20 2026-06-15T01:55:17Z =====
+(gdb) (gdb) ===== SAMPLE 21 2026-06-15T01:55:17Z =====
+(gdb) (gdb) ===== SAMPLE 22 2026-06-15T01:55:17Z =====
+(gdb) (gdb) ===== SAMPLE 23 2026-06-15T01:55:18Z =====
+(gdb) (gdb) ===== SAMPLE 24 2026-06-15T01:55:18Z =====
+(gdb) (gdb) ===== SAMPLE 25 2026-06-15T01:55:18Z =====
+(gdb) (gdb) ===== SAMPLE 26 2026-06-15T01:55:18Z =====
+(gdb) (gdb) ===== SAMPLE 27 2026-06-15T01:55:18Z =====
+(gdb) (gdb) ===== SAMPLE 28 2026-06-15T01:55:19Z =====
+(gdb) (gdb) ===== SAMPLE 29 2026-06-15T01:55:19Z =====
+(gdb) (gdb) ===== SAMPLE 30 2026-06-15T01:55:19Z =====
+(gdb) (gdb) ===== SAMPLE 31 2026-06-15T01:55:19Z =====
+(gdb) (gdb) ===== SAMPLE 32 2026-06-15T01:55:19Z =====
+(gdb) (gdb) ===== SAMPLE 33 2026-06-15T01:55:20Z =====
+(gdb) (gdb) ===== SAMPLE 34 2026-06-15T01:55:20Z =====
+(gdb) (gdb) ===== SAMPLE 35 2026-06-15T01:55:20Z =====
+(gdb) (gdb) ===== SAMPLE 36 2026-06-15T01:55:21Z =====
+(gdb) (gdb) ===== SAMPLE 37 2026-06-15T01:55:21Z =====
+(gdb) (gdb) ===== SAMPLE 38 2026-06-15T01:55:21Z =====
+(gdb) (gdb) ===== SAMPLE 39 2026-06-15T01:55:22Z =====
+(gdb) (gdb) ===== SAMPLE 40 2026-06-15T01:55:22Z =====
+(gdb) (gdb) ===== SAMPLE 41 2026-06-15T01:55:22Z =====
+(gdb) (gdb) ===== SAMPLE 42 2026-06-15T01:55:22Z =====
+(gdb) (gdb) ===== SAMPLE 43 2026-06-15T01:55:22Z =====
+(gdb) (gdb) ===== SAMPLE 44 2026-06-15T01:55:23Z =====
+(gdb) (gdb) ===== SAMPLE 45 2026-06-15T01:55:23Z =====
+(gdb) (gdb) ===== SAMPLE 46 2026-06-15T01:55:23Z =====
+(gdb) (gdb) ===== SAMPLE 47 2026-06-15T01:55:23Z =====
+(gdb) (gdb) ===== SAMPLE 48 2026-06-15T01:55:23Z =====
+(gdb) (gdb) ===== SAMPLE 49 2026-06-15T01:55:24Z =====
+(gdb) (gdb) ===== SAMPLE 50 2026-06-15T01:55:24Z =====
+(gdb) (gdb) ===== SAMPLE 51 2026-06-15T01:55:24Z =====
+(gdb) (gdb) ===== SAMPLE 52 2026-06-15T01:55:24Z =====
+(gdb) (gdb) ===== SAMPLE 53 2026-06-15T01:55:24Z =====
+(gdb) (gdb) ===== SAMPLE 54 2026-06-15T01:55:25Z =====
+(gdb) (gdb) ===== SAMPLE 55 2026-06-15T01:55:25Z =====
+(gdb) (gdb) ===== SAMPLE 56 2026-06-15T01:55:25Z =====
+(gdb) (gdb) ===== SAMPLE 57 2026-06-15T01:55:25Z =====
+(gdb) (gdb) ===== SAMPLE 58 2026-06-15T01:55:25Z =====
+(gdb) (gdb) ===== SAMPLE 59 2026-06-15T01:55:26Z =====
+(gdb) (gdb) ===== SAMPLE 60 2026-06-15T01:55:26Z =====
+(gdb) (gdb) ===== SAMPLE 61 2026-06-15T01:55:26Z =====
+(gdb) (gdb) ===== SAMPLE 62 2026-06-15T01:55:26Z =====
+(gdb) (gdb) ===== SAMPLE 63 2026-06-15T01:55:26Z =====
+(gdb) (gdb) ===== SAMPLE 64 2026-06-15T01:55:27Z =====
+(gdb) (gdb) ===== SAMPLE 65 2026-06-15T01:55:27Z =====
+(gdb) (gdb) ===== SAMPLE 66 2026-06-15T01:55:27Z =====
+(gdb) (gdb) ===== SAMPLE 67 2026-06-15T01:55:27Z =====
+(gdb) (gdb) ===== SAMPLE 68 2026-06-15T01:55:27Z =====
+(gdb) (gdb) ===== SAMPLE 69 2026-06-15T01:55:28Z =====
+(gdb) (gdb) ===== SAMPLE 70 2026-06-15T01:55:28Z =====
+(gdb) (gdb) ===== SAMPLE 71 2026-06-15T01:55:28Z =====
+(gdb) (gdb) ===== SAMPLE 72 2026-06-15T01:55:28Z =====
+(gdb) (gdb) ===== SAMPLE 73 2026-06-15T01:55:28Z =====
+(gdb) (gdb) ===== SAMPLE 74 2026-06-15T01:55:29Z =====
+(gdb) (gdb) ===== SAMPLE 75 2026-06-15T01:55:29Z =====
+(gdb) (gdb) ===== SAMPLE 76 2026-06-15T01:55:29Z =====
+(gdb) (gdb) ===== SAMPLE 77 2026-06-15T01:55:29Z =====
+(gdb) (gdb) ===== SAMPLE 78 2026-06-15T01:55:29Z =====
+(gdb) (gdb) ===== SAMPLE 79 2026-06-15T01:55:30Z =====
+(gdb) (gdb) ===== SAMPLE 80 2026-06-15T01:55:30Z =====
+(gdb) (gdb) ===== SAMPLE 81 2026-06-15T01:55:30Z =====
+(gdb) (gdb) ===== SAMPLE 82 2026-06-15T01:55:30Z =====
+(gdb) (gdb) ===== SAMPLE 83 2026-06-15T01:55:30Z =====
+(gdb) (gdb) ===== SAMPLE 84 2026-06-15T01:55:31Z =====
+(gdb) (gdb) ===== SAMPLE 85 2026-06-15T01:55:31Z =====
+(gdb) (gdb) ===== SAMPLE 86 2026-06-15T01:55:31Z =====
+(gdb) (gdb) ===== SAMPLE 87 2026-06-15T01:55:31Z =====
+(gdb) (gdb) ===== SAMPLE 88 2026-06-15T01:55:31Z =====
+(gdb) (gdb) ===== SAMPLE 89 2026-06-15T01:55:32Z =====
+(gdb) (gdb) ===== SAMPLE 90 2026-06-15T01:55:32Z =====
+(gdb) (gdb) ===== SAMPLE 91 2026-06-15T01:55:32Z =====
+(gdb) (gdb) ===== SAMPLE 92 2026-06-15T01:55:32Z =====
+(gdb) (gdb) ===== SAMPLE 93 2026-06-15T01:55:32Z =====
+(gdb) (gdb) ===== SAMPLE 94 2026-06-15T01:55:33Z =====
+(gdb) (gdb) ===== SAMPLE 95 2026-06-15T01:55:33Z =====
+(gdb) (gdb) ===== SAMPLE 96 2026-06-15T01:55:33Z =====
+(gdb) (gdb) ===== SAMPLE 97 2026-06-15T01:55:33Z =====
+(gdb) (gdb) ===== SAMPLE 98 2026-06-15T01:55:33Z =====
+(gdb) (gdb) ===== SAMPLE 99 2026-06-15T01:55:34Z =====
+(gdb) (gdb) ===== SAMPLE 100 2026-06-15T01:55:34Z =====
+(gdb) (gdb) ===== SAMPLE 101 2026-06-15T01:55:34Z =====
+(gdb) (gdb) ===== SAMPLE 102 2026-06-15T01:55:34Z =====
+(gdb) (gdb) ===== SAMPLE 103 2026-06-15T01:55:34Z =====
+(gdb) (gdb) ===== SAMPLE 104 2026-06-15T01:55:35Z =====
+(gdb) (gdb) ===== SAMPLE 105 2026-06-15T01:55:35Z =====
+(gdb) (gdb) ===== SAMPLE 106 2026-06-15T01:55:35Z =====
+(gdb) (gdb) ===== SAMPLE 107 2026-06-15T01:55:35Z =====
+(gdb) (gdb) ===== SAMPLE 108 2026-06-15T01:55:35Z =====
+(gdb) (gdb) ===== SAMPLE 109 2026-06-15T01:55:36Z =====
+(gdb) (gdb) ===== SAMPLE 110 2026-06-15T01:55:36Z =====
+(gdb) (gdb) ===== SAMPLE 111 2026-06-15T01:55:36Z =====
+(gdb) (gdb) ===== SAMPLE 112 2026-06-15T01:55:36Z =====
+(gdb) (gdb) ===== SAMPLE 113 2026-06-15T01:55:36Z =====
+(gdb) (gdb) ===== SAMPLE 114 2026-06-15T01:55:37Z =====
+(gdb) (gdb) ===== SAMPLE 115 2026-06-15T01:55:37Z =====
+(gdb) (gdb) ===== SAMPLE 116 2026-06-15T01:55:37Z =====
+(gdb) (gdb) ===== SAMPLE 117 2026-06-15T01:55:37Z =====
+(gdb) (gdb) ===== SAMPLE 118 2026-06-15T01:55:37Z =====
+(gdb) (gdb) ===== SAMPLE 119 2026-06-15T01:55:38Z =====
+(gdb) (gdb) ===== SAMPLE 120 2026-06-15T01:55:38Z =====
+(gdb) (gdb) 

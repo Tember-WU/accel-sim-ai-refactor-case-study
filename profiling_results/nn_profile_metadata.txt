@@ -1,0 +1,8 @@
+benchmark=nn-rodinia-2.0-ft
+config=QV100-SASS
+run_dir=/accel-sim/accel-sim-framework/sim_run_12.8/nn-rodinia-2.0-ft/__data_filelist_4_3_30_90___data_filelist_4_3_30_90_result_txt/QV100-SASS
+binary=/accel-sim/accel-sim-framework/sim_run_12.8/gpgpu-sim-builds/accelsim-commit-3016c65_modified_105.0_26-05-16-02-41-49gpgpu-sim_git-commit-6c3cf4f_modified_561.0/accel-sim.out
+sample_interval_sec=0.05
+timestamp_utc=2026-06-15T01:54:49Z
+ldd=ldd (Ubuntu GLIBC 2.39-0ubuntu8.6) 2.39
+gdb=GNU gdb (Ubuntu 15.0.50.20240403-0ubuntu1) 15.0.50.20240403-git
